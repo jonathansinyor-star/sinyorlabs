@@ -4,72 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Early Shift — AI that does the work before you arrive</title>
-<meta name="claude:search" content="A one-page website for Early Shift, a solo AI implementation business offering fixed-price, eight-week builds for small businesses. Visitors read what gets built, how the eight weeks run, recent work and FAQs, or a 90-minute one-to-one AI session for owners who aren't technical, then book a free 30-minute call. Deep navy page with a drawn pipeline illustration, in the style of a consultancy landing page.">
-<meta name="description" content="One person, fixed price, eight weeks, plus a 90-minute one-to-one AI session for non-technical owners. Practical AI systems for small teams: outreach, CRMs, dashboards, reporting and assistants on your own data. Free 30-minute call.">
+<meta name="description" content="Practical AI systems for businesses without an IT team. One person, fixed price from $3,900, eight weeks. Free 30-minute call.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: plain, confident, one person talking to a busy owner.
-   IDEA: an atlas plate / engineering drawing of a business's messy work becoming one clean line.
-   PICTURE: a drawn pipeline — scattered inputs on the left, one machine, a tidy dashboard on the right.
-   COLOUR and TYPE: deep sea ground, sky lines, white text, signal pink for the one action. Hanken Grotesk.
-   LAYOUT: tall hero strip with the drawing, then strips sharing one left axis. */
-:root{color-scheme:dark;--bg:#0a2540;--bg2:#0d2d4d;--ink:#ffffff;--soft:#b9cde2;--sky:#8fd3ff;--pink:#ff5c8a;--line:rgba(143,211,255,.22)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
-a{color:var(--sky)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
-.band{padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line)}
-h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
-h2{font-size:clamp(30px,4vw,44px);font-weight:300;letter-spacing:-.01em;margin-bottom:18px}
-.lede{color:var(--soft);max-width:62ch}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--pink);color:#1a0610;font-weight:700;text-decoration:none;transition:transform .15s}
-.btn:hover{transform:translateY(-1px)}.btn:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-
-<style>
-nav{position:sticky;top:0;z-index:5;background:rgba(10,37,64,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
-.logo{font-weight:700;color:#fff;text-decoration:none;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
-.logo i{width:22px;height:22px;border:2px solid var(--sky);border-radius:6px;display:inline-block;position:relative}
-.logo i::after{content:"";position:absolute;inset:5px;background:var(--pink);border-radius:2px}
-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-nav ul a{color:var(--soft);text-decoration:none;font-size:15px}nav ul a:hover{color:#fff}
-@media(max-width:700px){nav ul{display:none}}
-</style>
-<nav><div class="wrap">
-  <a class="logo" href="#top"><i></i>Early Shift</a>
-  <ul><li><a href="#build">What I build</a></li><li><a href="#how">How it works</a></li><li><a href="#course">AI in 90 minutes</a></li><li><a href="#work">Recent work</a></li><li><a href="#faq">FAQ</a></li></ul>
-  <a class="btn cal" href="https://calendar.app.google/sQ2DETwR15DVciLL6" style="min-height:40px;padding:8px 18px;font-size:15px">Book a free call</a>
-</div></nav>
-
-<style>
-.hero{padding:clamp(40px,6vw,84px) 0 clamp(36px,5vw,72px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(38px,5.4vw,60px);font-weight:300;letter-spacing:-.02em}
-.hero h1 b{font-weight:700}
-.hero p{font-size:19px;color:var(--soft);margin:22px 0 30px;max-width:46ch}
-.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;padding:0;list-style:none;color:var(--soft);font-size:15px}
-.facts li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sky);margin-right:8px;vertical-align:middle}
-.fig{position:relative;aspect-ratio:16/11;width:100%}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.flow{stroke-dasharray:6 8;animation:run 1.6s linear infinite}
-@keyframes run{to{stroke-dashoffset:-28}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.fig{max-width:620px}}
-</style>
-<header class="hero" id="top"><div class="wrap">
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><i></i>Early Shift</a>
+  <ul class="links"><li><a href="/services/">What I build</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/work/">Recent work</a></li><li><a href="/ai-in-90-minutes/">AI in 90 minutes</a></li><li><a href="/faq/">FAQ</a></li></ul>
+  <div class="row" style="gap:10px">
+    <a class="btn" href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a free call</a>
+    <details class="menu"><summary>Menu</summary><ul><li><a href="/" aria-current="page">Home</a></li><li><a href="/services/">What I build</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/work/">Recent work</a></li><li><a href="/ai-in-90-minutes/">AI in 90 minutes</a></li><li><a href="/faq/">FAQ</a></li></ul></details>
+  </div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
   <div>
     <h1>Your team's busywork, <b>handled by AI</b>, built in eight weeks.</h1>
-    <p>For businesses without an IT team. Early Shift builds AI systems that do the outreach, reporting, admin and follow-ups before you get in. I'm Jonathan: one person, fixed price, no jargon.</p>
-    <a class="btn cal" href="https://calendar.app.google/sQ2DETwR15DVciLL6">Book a free 30-minute call →</a>
-    <ul class="facts"><li>Fixed price, from $3,900</li><li>8 weeks, start to handover</li><li>Not ready for a build? <a href="#course">AI in 90 minutes</a></li></ul>
+    <p>For businesses without an IT team. Early Shift builds systems that do the outreach, reporting, admin and follow-ups before you get in. I'm Jonathan: one person, fixed price, no jargon.</p>
+    <div class="row">
+      <a class="btn" href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a free 30-minute call →</a>
+      <a class="btn ghost" href="/services/">See what I build</a>
+    </div>
+    <ul class="facts"><li>Fixed price, from $3,900</li><li>8 weeks, start to handover</li><li>Runs on your own accounts</li></ul>
   </div>
   <div class="fig" aria-label="Drawing: scattered emails, spreadsheets and documents flowing into one system that produces a clean daily dashboard">
     <svg viewBox="0 0 640 440" role="img">
@@ -121,150 +82,44 @@ nav ul a{color:var(--soft);text-decoration:none;font-size:15px}nav ul a:hover{co
       </g>
     </svg>
   </div>
-</div></header>
+</div></section>
 
-<style>
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:34px}
-.card{background:var(--bg);padding:26px 24px}
-.card h3{font-size:19px;font-weight:600;margin-bottom:8px}
-.card p{margin:0;color:var(--soft);font-size:16px}
-.card svg{width:30px;height:30px;margin-bottom:14px;stroke:var(--sky);fill:none;stroke-width:1.8}
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.cards{grid-template-columns:1fr}}
-</style>
-<section class="band" id="build"><div class="wrap">
-  <h2>What I build</h2>
-  <p class="lede">Small, useful systems that run every day without anyone babysitting them. Usually one or two of these in a sprint.</p>
-  <div class="cards">
-    <div class="card"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg><h3>Outreach and lead systems</h3><p>Finding the right prospects, writing personal first lines, sending, and sorting the replies so you only see the ones that matter.</p></div>
-    <div class="card"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 10h16M10 10v10"/></svg><h3>CRMs and pipelines</h3><p>A simple pipeline your team will actually keep up to date, because most of it updates itself.</p></div>
-    <div class="card"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Dashboards and daily briefings</h3><p>One screen, or one 8am email, that tells you what happened yesterday and what needs you today.</p></div>
-    <div class="card"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg><h3>Automated reporting</h3><p>The weekly report, client update or compliance check that someone currently copies together by hand.</p></div>
-    <div class="card"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg><h3>AI assistants on your own data</h3><p>Ask questions of your documents, records or inbox and get answers that cite where they came from.</p></div>
-    <div class="card"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 17h6M14 17h6M18 3l3 4-3 4M10 13l-3 4 3 4"/></svg><h3>Admin glue between tools</h3><p>Forms, inboxes, spreadsheets and calendars talking to each other, so data stops getting typed twice.</p></div>
+<section class="band alt"><div class="wrap split">
+  <div><h2>Who I work with</h2><p class="lede">Owners and managers running a real business, not a tech company. Usually there's no IT person, and the admin lands on whoever is most reliable.</p></div>
+  <ul class="who">
+    <li><b>Care home owners and managers</b><span>Audits, care notes, rotas, inspection paperwork and family enquiries.</span></li>
+    <li><b>Small firms that run on email and spreadsheets</b><span>Accountants, property managers, brokers, recruiters, logistics.</span></li>
+    <li><b>Owners who do the admin themselves at night</b><span>If Sunday evening is catch-up time, this is for you.</span></li>
+  </ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Where to start</h2>
+  <div class="tiles">
+    <a class="tile" href="/services/"><small>Eight-week build</small><h3>What I build</h3><p>Outreach, pipelines, daily briefings, reports and assistants that run every day without babysitting.</p><span>See the six →</span></a>
+    <a class="tile" href="/how-it-works/"><small>Fixed price, from $3,900</small><h3>How it works</h3><p>A free call, a one-page plan, six weeks of building with your team, then a proper handover.</p><span>See the eight weeks →</span></a>
+    <a class="tile" href="/ai-in-90-minutes/"><small>One-to-one, $500</small><h3>AI in 90 minutes</h3><p>Not ready for a build? A plain-English session on your own work, for people who aren't technical.</p><span>See the session →</span></a>
   </div>
 </div></section>
 
-<style>
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:34px;counter-reset:s;position:relative}
-.step{border-top:2px solid var(--sky);padding-top:18px}
-.step:last-child{border-color:var(--pink)}
-.step .wk{font-size:14px;color:var(--sky);font-weight:600}
-.step h3{font-size:20px;font-weight:600;margin:6px 0 8px}
-.step p{margin:0;color:var(--soft);font-size:16px}
-@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.steps{grid-template-columns:1fr}}
-</style>
-<section class="band" id="how" style="background:var(--bg2)"><div class="wrap">
-  <h2>How the eight weeks run</h2>
-  <p class="lede">You talk to the person doing the work, every time. You get a working system, not a slide deck about one.</p>
-  <div class="steps">
-    <div class="step"><div class="wk">Before we start</div><h3>Free 30-minute call</h3><p>We find the one or two jobs where automation pays back fastest. If I don't think AI will help, I'll say so.</p></div>
-    <div class="step"><div class="wk">Week 1</div><h3>Plan and price</h3><p>A one-page plan: what gets built, what it connects to, how we'll know it works. Fixed price agreed up front.</p></div>
-    <div class="step"><div class="wk">Weeks 2–7</div><h3>Build in the open</h3><p>Working pieces every week on real data, with your team trying them as we go. Short weekly check-in.</p></div>
-    <div class="step"><div class="wk">Week 8</div><h3>Handover</h3><p>Everything runs on your accounts, documented, with your team trained. Optional monthly support after.</p></div>
-  </div>
+<section class="band alt"><div class="wrap split">
+  <div><h2>Why one person</h2></div>
+  <div><blockquote class="quote">Agencies send a salesperson, then a project manager, then a junior who has never seen your business. With me, the person on the first call is the person who builds it, and the person you ring when something needs changing. It costs less because there's nobody else to pay.</blockquote>
+  <p class="sig">Jonathan Sinyor, Early Shift</p></div>
 </div></section>
-
-<style>
-.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:34px}
-.case{border:1px solid var(--line);border-radius:16px;padding:24px;background:linear-gradient(180deg,rgba(143,211,255,.06),transparent)}
-.case .tag{font-size:14px;color:var(--sky);font-weight:600}
-.case h3{font-size:20px;font-weight:600;margin:8px 0 10px}
-.case p{margin:0;color:var(--soft);font-size:16px}
-.note{font-size:14px;color:var(--soft);margin-top:16px}
-@media(max-width:860px){.work{grid-template-columns:1fr}}
-</style>
-<section class="band" id="work"><div class="wrap">
-  <h2>Recent work</h2>
-  <div class="work">
-    <div class="case"><div class="tag">Sales and outreach</div><h3>An outreach engine that runs itself</h3><p>The system behind my own outreach: it finds the right prospects, writes a personal first line for each one, sends at a safe pace, and sorts every reply so only the interested people reach a human.</p></div>
-    <div class="case"><div class="tag">Care · United Kingdom</div><h3>Overnight audits for a 10-home care group</h3><p>A system that reads the group's care-records software overnight, runs resident audits, and has a plain briefing of what needs attention in each home ready for the 8am handover.</p></div>
-    <div class="case"><div class="tag">Venture capital</div><h3>Deal-pipeline CRM</h3><p>A pipeline for a venture investor to track companies from first look to decision, with every company, contact and next step in one place.</p></div>
-    <div class="case"><div class="tag">Investment firm</div><h3>Business-development dashboard</h3><p>A live dashboard for a firm's BD team, replacing a spreadsheet nobody trusted, shared with the people who need it.</p></div>
-  </div>
-  <p class="note">Client names are kept private. Happy to walk through any of these on a call.</p>
+</main>
+<section class="cta"><div class="wrap">
+  <div><h2>Thirty minutes to find what's worth automating.</h2>
+  <p>Bring the task your team complains about most. You'll leave with a straight answer on whether it can be automated, roughly how, and what it would cost.</p></div>
+  <a class="btn" href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a free call →</a>
 </div></section>
-
-<style>
-.course{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.course ul{margin:0;padding-left:20px;color:var(--soft)}.course li{margin:6px 0}
-.price{border:1px solid var(--line);border-radius:16px;padding:24px;background:linear-gradient(180deg,rgba(255,92,138,.08),transparent)}
-.price .row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);white-space:nowrap}
-.price .row:last-of-type{border:0}.price b{font-size:22px}
-.price p{color:var(--soft);font-size:15px;margin:10px 0 18px}
-@media(max-width:860px){.course{grid-template-columns:1fr}}
-</style>
-<section class="band" id="course"><div class="wrap course">
-  <div>
-    <h2>AI in 90 minutes</h2>
-    <p class="lede">For owners and operations managers who aren't technical and want to actually use AI in their business, without the jargon. One-to-one, 90 minutes on video, built around your real work.</p>
-    <ul>
-      <li>What today's AI tools can and can't do, in plain English</li>
-      <li>Hands-on: we use ChatGPT or Claude on your own emails, documents and spreadsheets</li>
-      <li>How to ask so you get useful answers first time</li>
-      <li>What's safe to paste in and what isn't</li>
-      <li>Three things you can start doing differently this week</li>
-    </ul>
-  </div>
-  <div class="price">
-    <div class="row"><span>One-to-one, 90 minutes</span><b>$500</b></div>
-    <p>Includes a one-page cheat sheet afterwards. If you book a build within a month, the course fee comes off the price.</p>
-    <a class="btn cal" href="https://calendar.app.google/sQ2DETwR15DVciLL6">Book a time →</a>
-  </div>
-</div></section>
-
-<style>
-.faq{max-width:820px;margin-top:26px}
-details{border-bottom:1px solid var(--line);padding:6px 0}
-summary{cursor:pointer;list-style:none;font-size:19px;font-weight:600;padding:14px 32px 14px 0;position:relative;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:24px;color:var(--sky);font-weight:300}
-details[open] summary::after{content:"–"}
-details p{margin:0 0 16px;color:var(--soft)}
-</style>
-<section class="band" id="faq" style="background:var(--bg2)"><div class="wrap">
-  <h2>Questions people ask</h2>
-  <div class="faq">
-    <details><summary>Why is it this much cheaper than an agency?</summary><p>There's no account manager, no sales team and no office. You pay for one person building. The trade-off is that I take on a handful of clients at a time, so start dates are booked in order.</p></details>
-    <details><summary>We don't have an IT person. Is that a problem?</summary><p>No, that's who this is for. I set everything up, run it, and show you how to use it in plain English. You don't need to touch any code.</p></details>
-    <details><summary>Do we have to change our software?</summary><p>Almost never. I build on top of what you already use (Google or Microsoft, your CRM, your industry software) wherever it lets me.</p></details>
-    <details><summary>Is our data safe?</summary><p>Systems run on your own accounts, not mine. Sensitive systems start read-only, and nothing is sent to anyone outside your team until you've checked it works.</p></details>
-    <details><summary>What happens after the eight weeks?</summary><p>You own everything and it's documented. If you want me to keep an eye on it or keep improving it, there's a simple monthly or day-rate option. No lock-in.</p></details>
-    <details><summary>What if AI isn't the right answer for us?</summary><p>Then the call costs you nothing and I'll tell you. Plenty of problems need a better spreadsheet, not a model.</p></details>
-  </div>
-</div></section>
-
-<style>
-.cta{text-align:left;padding:clamp(56px,8vw,110px) 0}
-.cta h2{font-size:clamp(32px,4.6vw,52px);max-width:18ch}
-.cta p{color:var(--soft);max-width:52ch;margin:0 0 28px}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--soft);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-</style>
-<section class="band cta"><div class="wrap">
-  <h2>Thirty minutes to find what's worth automating.</h2>
-  <p>Bring the task your team complains about most. You'll leave the call with a straight answer on whether it can be automated, roughly how, and what it would cost.</p>
-  <a class="btn cal" href="https://calendar.app.google/sQ2DETwR15DVciLL6">Book a free call →</a>
-</div></section>
-
 <footer><div class="wrap">
-  <span>© <span id="yr">2026</span> Early Shift · run by Jonathan Sinyor, independent consultant</span>
-  <a href="mailto:jonathan@earlyshiftai.com">jonathan@earlyshiftai.com</a>
+  <div><a class="logo" href="/" style="font-size:16px"><i></i>Early Shift</a>
+  <p style="margin:12px 0 0;max-width:36ch">AI systems for businesses without an IT team. Run by Jonathan Sinyor, independent consultant.</p>
+  <p style="margin:10px 0 0">© <span id="yr">2026</span> Early Shift</p></div>
+  <div><h4>Pages</h4><ul><li><a href="/services/">What I build</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/work/">Recent work</a></li><li><a href="/ai-in-90-minutes/">AI in 90 minutes</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
+  <div><h4>Get in touch</h4><ul><li><a href="mailto:jonathan@earlyshiftai.com">jonathan@earlyshiftai.com</a></li><li><a href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a free 30-minute call</a></li></ul></div>
 </div></footer>
-
-<script>
-{ document.getElementById('yr').textContent = new Date().getFullYear();
-  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      var id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
-      if (!el) return;
-      e.preventDefault();
-      el.scrollIntoView({ behavior: 'smooth' });
-      history.replaceState(null, '', location.pathname);
-    });
-  });
-}
-</script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </body>
 </html>
