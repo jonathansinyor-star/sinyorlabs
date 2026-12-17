@@ -471,9 +471,18 @@ function fill_(s, r, c) {
   return String(s).replace(/\{\{(\w+)\}\}/g, function (_, k) { return map[k] !== undefined ? map[k] : ''; }).replace(/\n{3,}/g, '\n\n');
 }
 
+/** Reads SEND_HOURS. Google Sheets turns "9-16" into a date (16 Sep), so accept that too. Falls back to 9-16. */
+function sendHours_(v) {
+  if (Object.prototype.toString.call(v) === '[object Date]') return [v.getMonth() + 1, v.getDate()];
+  var s = String(v || '').trim(), m;
+  if ((m = s.match(/^\d{4}-(\d{1,2})-(\d{1,2})/))) return [Number(m[1]), Number(m[2])];
+  if ((m = s.match(/^(\d{1,2})\s*[-–:to]+\s*(\d{1,2})$/))) { var a = Number(m[1]), b = Number(m[2]); if (a <= 23 && b <= 23 && a <= b) return [a, b]; }
+  return [9, 16];
+}
+
 function inWindow_(c, tz, now) {
   var days = list_(c.SEND_DAYS).map(Number);
-  var hrs = String(c.SEND_HOURS || '9-16').split('-').map(Number);
+  var hrs = sendHours_(c.SEND_HOURS);
   var dow, hour;
   try { dow = Number(Utilities.formatDate(now, tz, 'u')); hour = Number(Utilities.formatDate(now, tz, 'H')); }
   catch (e) { return false; }
