@@ -354,6 +354,9 @@ function importLeads_(c) {
   return res.added;
 }
 
+/** Run from the editor to pull new leads from the GitHub file right now, instead of waiting for 6am. */
+function importNow() { var n = importLeads_(cfg_()); Logger.log(n + ' new leads imported'); }
+
 /** Adds lead objects to the Leads tab. Skips bad or duplicate emails, duplicate company domains, blocked and .il addresses. */
 function addLeads_(objs) {
   var t = table_(SH.LEADS);
