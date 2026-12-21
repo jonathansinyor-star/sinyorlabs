@@ -80,26 +80,27 @@ const state = {
   scroll: 0
 };
 
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 function lerp(a, b, t) {
   return a + (b - a) * t;
 }
 
-function hexToRgb(hex) {
-  return {
-    r: ((hex >> 16) & 255) / 255,
-    g: ((hex >> 8) & 255) / 255,
-    b: (hex & 255) / 255
-  };
+function damp(current, target, lambda, dt) {
+  return lerp(current, target, 1 - Math.exp(-lambda * dt));
 }
 
-function bindPointer(target) {
+function bindPointer() {
+  if (bindPointer.bound) return;
+  bindPointer.bound = true;
+
   const onMove = (event) => {
     const point = event.touches ? event.touches[0] : event;
-    const x = (point.clientX / window.innerWidth) * 2 - 1;
-    const y = (point.clientY / window.innerHeight) * 2 - 1;
-    state.pointer.x = x;
-    state.pointer.y = y;
+    if (!point) return;
+    state.pointer.x = (point.clientX / window.innerWidth) * 2 - 1;
+    state.pointer.y = (point.clientY / window.innerHeight) * 2 - 1;
   };
+
   window.addEventListener("pointermove", onMove, { passive: true });
   window.addEventListener("touchmove", onMove, { passive: true });
   window.addEventListener(
@@ -109,7 +110,6 @@ function bindPointer(target) {
     },
     { passive: true }
   );
-  return target;
 }
 
 function setCaption(text) {
@@ -124,6 +124,35 @@ function swapCanvas(oldCanvas) {
   return next;
 }
 
+function watchVisibility(target, onChange) {
+  let inView = true;
+  let pageVisible = !document.hidden;
+
+  const emit = () => onChange(inView && pageVisible);
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      inView = entries.some((entry) => entry.isIntersecting);
+      emit();
+    },
+    { threshold: 0.01 }
+  );
+  observer.observe(target);
+
+  const onVis = () => {
+    pageVisible = !document.hidden;
+    emit();
+  };
+  document.addEventListener("visibilitychange", onVis);
+
+  emit();
+
+  return () => {
+    observer.disconnect();
+    document.removeEventListener("visibilitychange", onVis);
+  };
+}
+
 function mountFallback(canvas, mode) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return { setSector() {} };
@@ -131,29 +160,19 @@ function mountFallback(canvas, mode) {
   let width = 0;
   let height = 0;
   let dpr = 1;
-  let t = 0;
+  let elapsed = 0;
+  let last = 0;
   let raf = 0;
-  const grain = document.createElement("canvas");
-  const gctx = grain.getContext("2d");
+  let running = false;
+  let active = true;
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     width = canvas.clientWidth || window.innerWidth;
     height = canvas.clientHeight || window.innerHeight;
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    grain.width = 160;
-    grain.height = 160;
-    const image = gctx.createImageData(160, 160);
-    for (let i = 0; i < image.data.length; i += 4) {
-      const v = 90 + Math.random() * 80;
-      image.data[i] = v;
-      image.data[i + 1] = v;
-      image.data[i + 2] = v;
-      image.data[i + 3] = 38;
-    }
-    gctx.putImageData(image, 0, 0);
   }
 
   function ribbon(cx, cy, rx, ry, rot, color, widthPx) {
@@ -168,15 +187,17 @@ function mountFallback(canvas, mode) {
     ctx.restore();
   }
 
-  function draw() {
-    t += 0.008;
-    state.inertia.x = lerp(state.inertia.x, state.pointer.x, 0.045);
-    state.inertia.y = lerp(state.inertia.y, state.pointer.y, 0.045);
+  function drawFrame(dt) {
+    elapsed += dt;
+    const t = elapsed;
+    state.inertia.x = damp(state.inertia.x, state.pointer.x, 4.2, dt);
+    state.inertia.y = damp(state.inertia.y, state.pointer.y, 4.2, dt);
     const sector = SECTORS[state.sector] || SECTORS.bespoke;
     const pal = sector.fallback;
     const zoom = 1 + state.scroll * 0.18;
-    const cx = width * 0.5 + state.inertia.x * 28;
-    const cy = height * 0.46 + state.inertia.y * 18;
+    const narrow = width < 720;
+    const cx = width * (narrow ? 0.7 : 0.5) + state.inertia.x * 28;
+    const cy = height * (narrow ? 0.32 : 0.46) + state.inertia.y * 18;
     const twist = sector.twist;
 
     ctx.fillStyle = pal.bg;
@@ -253,30 +274,74 @@ function mountFallback(canvas, mode) {
     ctx.ellipse(-18, -24, 150, 90, -0.4, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
+  }
 
-    ctx.globalAlpha = 0.18;
-    ctx.drawImage(grain, 0, 0, width, height);
-    ctx.globalAlpha = 1;
+  function tick(now) {
+    if (!running) return;
+    const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000 || 0.016));
+    last = now;
+    drawFrame(reduceMotion ? 0 : dt);
+    if (!reduceMotion) raf = requestAnimationFrame(tick);
+    else running = false;
+  }
 
-    raf = requestAnimationFrame(draw);
+  function start() {
+    if (running || !active) return;
+    running = true;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  }
+
+  function stop() {
+    running = false;
+    cancelAnimationFrame(raf);
   }
 
   resize();
   window.addEventListener("resize", resize);
-  draw();
+  watchVisibility(canvas, (visible) => {
+    active = visible;
+    if (visible) start();
+    else stop();
+  });
 
   return {
     setSector(name) {
       if (SECTORS[name]) {
         state.sector = name;
         setCaption(SECTORS[name].caption);
+        if (!running && active) {
+          drawFrame(0.016);
+        }
       }
     },
     destroy() {
-      cancelAnimationFrame(raf);
+      stop();
     },
     mode
   };
+}
+
+function makeStudioEnv(THREE) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 128;
+  const ctx = canvas.getContext("2d");
+  const sky = ctx.createLinearGradient(0, 0, 0, 128);
+  sky.addColorStop(0, "#e8eef8");
+  sky.addColorStop(0.42, "#7d8494");
+  sky.addColorStop(1, "#101218");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, 256, 128);
+  ctx.fillStyle = "rgba(255,255,255,0.96)";
+  ctx.fillRect(28, 16, 78, 26);
+  ctx.fillRect(168, 22, 54, 20);
+  ctx.fillStyle = "rgba(180,200,255,0.55)";
+  ctx.fillRect(96, 70, 64, 18);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.mapping = THREE.EquirectangularReflectionMapping;
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
 }
 
 async function mountThree(canvas) {
@@ -290,11 +355,11 @@ async function mountThree(canvas) {
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
-    antialias: true,
+    antialias: false,
     alpha: false,
     powerPreference: "high-performance"
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setClearColor(0x050507, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
@@ -306,93 +371,84 @@ async function mountThree(canvas) {
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 80);
   camera.position.set(0, 0.15, 6.4);
 
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  pmrem.compileEquirectangularShader();
   if (RoomEnvironment) {
-    const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  } else {
+    const studio = makeStudioEnv(THREE);
+    scene.environment = pmrem.fromEquirectangular(studio).texture;
+    studio.dispose();
   }
+  pmrem.dispose();
 
-  const ambient = new THREE.AmbientLight(0x8a90a0, 0.18);
+  const ambient = new THREE.AmbientLight(0x8a90a0, 0.16);
   scene.add(ambient);
 
-  const key = new THREE.DirectionalLight(0xffffff, 0.32);
+  const key = new THREE.DirectionalLight(0xffffff, 0.55);
   key.position.set(2.4, 3.2, 4.2);
   scene.add(key);
 
-  const rimA = new THREE.PointLight(0x2f62ff, 78, 26, 2);
-  rimA.position.set(-3.4, 1.6, -1.8);
+  const rimA = new THREE.DirectionalLight(0x2f62ff, 2.4);
+  rimA.position.set(-4.4, 2.0, -2.6);
   scene.add(rimA);
 
-  const rimB = new THREE.PointLight(0xe8eef8, 42, 22, 2);
-  rimB.position.set(3.6, -0.4, 1.4);
+  const rimB = new THREE.DirectionalLight(0xe8eef8, 1.5);
+  rimB.position.set(4.2, -1.2, 2.2);
   scene.add(rimB);
 
-  const rimDir = new THREE.DirectionalLight(0x2f62ff, 2.8);
-  rimDir.position.set(-4.4, 2.0, -2.6);
-  scene.add(rimDir);
-
-  const rimDirB = new THREE.DirectionalLight(0xe8eef8, 1.6);
-  rimDirB.position.set(4.2, -1.2, 2.2);
-  scene.add(rimDirB);
-
-  const fill = new THREE.PointLight(0xffffff, 4, 14, 2);
-  fill.position.set(0.2, -2.4, 3.2);
-  scene.add(fill);
+  const rimPoint = new THREE.PointLight(0x2f62ff, 28, 22, 2);
+  rimPoint.position.set(-3.4, 1.6, -1.8);
+  scene.add(rimPoint);
 
   const group = new THREE.Group();
   scene.add(group);
 
-  const bodyMat = new THREE.MeshPhysicalMaterial({
+  const bodyMat = new THREE.MeshStandardMaterial({
     color: 0x080a10,
     metalness: 0.92,
-    roughness: 0.14,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.08,
-    envMapIntensity: 0.7,
+    roughness: 0.16,
+    envMapIntensity: 1.05,
     flatShading: false
   });
 
-  const metalMat = new THREE.MeshPhysicalMaterial({
+  const metalMat = new THREE.MeshStandardMaterial({
     color: 0xc5d0de,
     metalness: 0.92,
-    roughness: 0.14,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.08,
-    envMapIntensity: 0.75,
+    roughness: 0.16,
+    envMapIntensity: 1.2,
     flatShading: false
   });
 
-  const glassMat = new THREE.MeshPhysicalMaterial({
+  const glassMat = new THREE.MeshStandardMaterial({
     color: 0x9eb6ff,
-    metalness: 0.05,
-    roughness: 0.06,
-    transmission: 0.92,
-    thickness: 1.35,
-    ior: 1.48,
+    metalness: 0.22,
+    roughness: 0.12,
     transparent: true,
-    envMapIntensity: 0.9,
-    clearcoat: 1
+    opacity: 0.74,
+    envMapIntensity: 1.15
   });
 
-  const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.12, 0.34, 220, 48, 2, 3), bodyMat);
+  const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.12, 0.34, 128, 32, 2, 3), bodyMat);
   group.add(knot);
 
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.72, 0.045, 48, 220), metalMat);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.72, 0.045, 32, 128), metalMat);
   ring.rotation.x = Math.PI / 2.4;
   group.add(ring);
 
-  const ringB = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.028, 48, 220), metalMat);
+  const ringB = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.028, 32, 128), metalMat);
   ringB.rotation.y = Math.PI / 3.1;
   ringB.rotation.x = 0.6;
   group.add(ringB);
 
-  const prism = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 4), glassMat);
+  const prism = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 1), glassMat);
   group.add(prism);
 
-  const shard = new THREE.Mesh(new THREE.SphereGeometry(0.28, 48, 32), metalMat);
+  const shard = new THREE.Mesh(new THREE.SphereGeometry(0.28, 32, 24), metalMat);
   shard.position.set(0.92, -0.42, 0.28);
   group.add(shard);
 
-  const glowGeo = new THREE.SphereGeometry(2.6, 32, 32);
+  const glowGeo = new THREE.SphereGeometry(2.6, 24, 16);
   const glowMat = new THREE.MeshBasicMaterial({
     color: 0x2a4dff,
     transparent: true,
@@ -435,8 +491,7 @@ async function mountThree(canvas) {
       glassMat.color.copy(targetColor.glass);
       rimA.color.copy(targetColor.rimA);
       rimB.color.copy(targetColor.rimB);
-      rimDir.color.copy(targetColor.rimA);
-      rimDirB.color.copy(targetColor.rimB);
+      rimPoint.color.copy(targetColor.rimA);
       glowMat.color.copy(targetColor.glow);
     }
   }
@@ -444,23 +499,27 @@ async function mountThree(canvas) {
   function resize() {
     const width = canvas.clientWidth || window.innerWidth;
     const height = canvas.clientHeight || window.innerHeight;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(width, height, false);
     camera.aspect = width / Math.max(1, height);
     camera.updateProjectionMatrix();
   }
 
   let raf = 0;
+  let running = false;
+  let active = true;
+  let elapsed = 0;
   const clock = new THREE.Clock();
 
-  function tick() {
-    const dt = clock.getDelta();
-    const t = clock.elapsedTime;
-    state.inertia.x = lerp(state.inertia.x, state.pointer.x, 0.04);
-    state.inertia.y = lerp(state.inertia.y, state.pointer.y, 0.04);
+  function renderFrame(dt) {
+    elapsed += dt;
+    const t = elapsed;
+    state.inertia.x = damp(state.inertia.x, state.pointer.x, 3.8, dt);
+    state.inertia.y = damp(state.inertia.y, state.pointer.y, 3.8, dt);
 
-    currentRot.x = lerp(currentRot.x, targetRot.x, 0.08);
-    currentRot.y = lerp(currentRot.y, targetRot.y, 0.08);
-    currentRot.z = lerp(currentRot.z, targetRot.z, 0.08);
+    currentRot.x = damp(currentRot.x, targetRot.x, 6.5, dt);
+    currentRot.y = damp(currentRot.y, targetRot.y, 6.5, dt);
+    currentRot.z = damp(currentRot.z, targetRot.z, 6.5, dt);
 
     group.rotation.x = currentRot.x + state.inertia.y * 0.28 + Math.sin(t * 0.22) * 0.04;
     group.rotation.y = currentRot.y + t * 0.12 + state.inertia.x * 0.38;
@@ -471,14 +530,14 @@ async function mountThree(canvas) {
     ring.rotation.z = t * 0.06;
     shard.rotation.y = t * 0.3;
 
-    bodyMat.color.lerp(targetColor.body, 0.12);
-    metalMat.color.lerp(targetColor.metal, 0.12);
-    glassMat.color.lerp(targetColor.glass, 0.12);
-    rimA.color.lerp(targetColor.rimA, 0.12);
-    rimB.color.lerp(targetColor.rimB, 0.12);
-    rimDir.color.lerp(targetColor.rimA, 0.12);
-    rimDirB.color.lerp(targetColor.rimB, 0.12);
-    glowMat.color.lerp(targetColor.glow, 0.12);
+    const colorMix = 1 - Math.exp(-8 * dt);
+    bodyMat.color.lerp(targetColor.body, colorMix);
+    metalMat.color.lerp(targetColor.metal, colorMix);
+    glassMat.color.lerp(targetColor.glass, colorMix);
+    rimA.color.lerp(targetColor.rimA, colorMix);
+    rimB.color.lerp(targetColor.rimB, colorMix);
+    rimPoint.color.lerp(targetColor.rimA, colorMix);
+    glowMat.color.lerp(targetColor.glow, colorMix);
 
     camera.position.z = 6.4 - state.scroll * 1.35;
     camera.position.x = state.inertia.x * 0.18;
@@ -486,21 +545,46 @@ async function mountThree(canvas) {
     camera.lookAt(0, 0, 0);
 
     renderer.render(scene, camera);
+  }
+
+  function tick() {
+    if (!running) return;
+    const dt = Math.min(clock.getDelta(), 0.05);
+    renderFrame(reduceMotion ? 0.016 : dt);
+    if (!reduceMotion) raf = requestAnimationFrame(tick);
+    else running = false;
+  }
+
+  function start() {
+    if (running || !active) return;
+    running = true;
+    clock.getDelta();
     raf = requestAnimationFrame(tick);
-    return dt;
+  }
+
+  function stop() {
+    running = false;
+    cancelAnimationFrame(raf);
   }
 
   applySector("bespoke", true);
   resize();
   window.addEventListener("resize", resize);
-  tick();
+  watchVisibility(canvas, (visible) => {
+    active = visible;
+    if (visible) start();
+    else stop();
+  });
 
   return {
     setSector(name) {
-      if (SECTORS[name]) applySector(name, false);
+      if (SECTORS[name]) {
+        applySector(name, false);
+        if (!running && active) renderFrame(0.016);
+      }
     },
     destroy() {
-      cancelAnimationFrame(raf);
+      stop();
       renderer.dispose();
     }
   };

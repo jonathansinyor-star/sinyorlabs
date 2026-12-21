@@ -33,6 +33,20 @@ function initYear() {
   });
 }
 
+function currentPath() {
+  const path = window.location.pathname.replace(/index\.html$/, "");
+  if (path === "" || path === "/") return "/";
+  return path.endsWith("/") ? path : `${path}/`;
+}
+
+function initActiveNav() {
+  const path = currentPath();
+  document.querySelectorAll(".overlay nav a, .footer-links a").forEach((link) => {
+    const href = link.getAttribute("href");
+    if (href === path) link.setAttribute("aria-current", "page");
+  });
+}
+
 function initMenu() {
   const button = document.querySelector("[data-menu-toggle]");
   const overlay = document.querySelector("[data-overlay]");
@@ -76,6 +90,7 @@ function initWorkIndex() {
         row.classList.add("is-open");
         head.setAttribute("aria-expanded", "true");
       }
+      window.dispatchEvent(new Event("resize"));
     });
   });
 }
@@ -96,6 +111,7 @@ function initFaq() {
         item.classList.add("is-open");
         button.setAttribute("aria-expanded", "true");
       }
+      window.dispatchEvent(new Event("resize"));
     });
   });
 }
@@ -141,25 +157,49 @@ function initScrollHint() {
 }
 
 function initChromeTone() {
+  const lights = [...document.querySelectorAll(".invert, .work-index, .chapter")];
+  let ranges = [];
+  let ticking = false;
+
+  const measure = () => {
+    ranges = lights.map((node) => ({
+      top: node.offsetTop,
+      bottom: node.offsetTop + node.offsetHeight
+    }));
+  };
+
   const update = () => {
+    ticking = false;
     if (document.body.classList.contains("menu-open")) {
       document.body.classList.remove("on-light");
       return;
     }
-    const stack = document.elementsFromPoint(Math.round(window.innerWidth / 2), 96);
-    const light = stack.some((node) => node.closest && node.closest(".invert, .work-index, .chapter"));
-    document.body.classList.toggle("on-light", light);
+    const y = window.scrollY + 96;
+    const onLight = ranges.some((range) => y >= range.top && y < range.bottom);
+    document.body.classList.toggle("on-light", onLight);
   };
+
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  };
+
+  measure();
   update();
-  window.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", () => {
+    measure();
+    update();
+  });
   document.querySelector("[data-menu-toggle]")?.addEventListener("click", () => {
-    window.setTimeout(update, 0);
+    window.requestAnimationFrame(update);
   });
 }
 
 initClock();
 initYear();
+initActiveNav();
 initMenu();
 initWorkIndex();
 initFaq();

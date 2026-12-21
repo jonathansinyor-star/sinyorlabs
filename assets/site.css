@@ -1,5 +1,89 @@
 /* Early Shift. Sculptural Studio. Static CSS, no build. */
 
+@font-face {
+  font-family: "Boska";
+  src: url("/assets/fonts/boska-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Boska";
+  src: url("/assets/fonts/boska-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Boska";
+  src: url("/assets/fonts/boska-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Switzer";
+  src: url("/assets/fonts/switzer-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Switzer";
+  src: url("/assets/fonts/switzer-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Switzer";
+  src: url("/assets/fonts/switzer-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/assets/fonts/ibm-plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/assets/fonts/ibm-plex-mono-400-ext.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/assets/fonts/ibm-plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/assets/fonts/ibm-plex-mono-500-ext.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 :root {
   --pitch: #050507;
   --ink: #09090b;
@@ -10,11 +94,11 @@
   --muted-ink: rgba(9, 9, 11, 0.62);
   --line-dark: rgba(255, 255, 255, 0.12);
   --line-light: rgba(9, 9, 11, 0.14);
-  --glass: rgba(255, 255, 255, 0.06);
-  --glass-line: rgba(255, 255, 255, 0.16);
-  --serif: "Instrument Serif", "Times New Roman", serif;
-  --sans: "Plus Jakarta Sans", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --obsidian: rgba(10, 11, 16, 0.82);
+  --obsidian-line: rgba(255, 255, 255, 0.14);
+  --serif: "Boska", "Times New Roman", serif;
+  --sans: "Switzer", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --pad: clamp(18px, 3.2vw, 40px);
 }
@@ -29,6 +113,7 @@ html {
   background: var(--pitch);
   color: var(--white);
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
 }
 
 html,
@@ -45,6 +130,7 @@ body {
   background: var(--pitch);
   color: var(--white);
   overflow-x: clip;
+  font-synthesis: none;
 }
 
 body.menu-open {
@@ -95,9 +181,10 @@ button {
   position: fixed;
   inset: 0;
   z-index: 70;
-  opacity: 0.045;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+  opacity: 0.055;
+  background-image: url("/assets/grain.png");
+  background-repeat: repeat;
+  background-size: 64px 64px;
 }
 
 /* Top bar */
@@ -113,14 +200,12 @@ button {
   align-items: center;
   padding: 18px var(--pad);
   pointer-events: none;
-  transition: color 0.35s var(--ease);
+  transition: color 0.35s var(--ease), background-color 0.35s var(--ease);
 }
 
 body.on-light:not(.menu-open) .topbar {
   color: var(--ink);
-  background: rgba(245, 244, 240, 0.86);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(245, 244, 240, 0.94);
 }
 
 body.on-light:not(.menu-open) .menu-pill,
@@ -131,7 +216,7 @@ body.on-light:not(.menu-open) .ldn-time {
 }
 
 body.on-light:not(.menu-open) .menu-pill {
-  background: rgba(9, 9, 11, 0.05);
+  background: rgba(245, 244, 240, 0.96);
   border-color: rgba(9, 9, 11, 0.16);
 }
 
@@ -150,7 +235,7 @@ body.on-light:not(.menu-open) .book-link {
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -162,17 +247,15 @@ body.on-light:not(.menu-open) .book-link {
   min-height: 40px;
   padding: 0 16px;
   border-radius: 999px;
-  background: var(--glass);
-  border: 1px solid var(--glass-line);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--obsidian);
+  border: 1px solid var(--obsidian-line);
   color: var(--white);
   transition: background 0.35s var(--ease), border-color 0.35s var(--ease);
 }
 
 .menu-pill:hover,
 .menu-pill[aria-expanded="true"] {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(18, 20, 28, 0.92);
   border-color: rgba(255, 255, 255, 0.32);
 }
 
@@ -214,7 +297,7 @@ body.on-light:not(.menu-open) .book-link {
   font-family: var(--sans);
   font-weight: 500;
   font-size: 15px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   color: var(--white);
 }
 
@@ -270,9 +353,10 @@ body.on-light:not(.menu-open) .book-link {
 
 .overlay nav a {
   font-family: var(--serif);
+  font-weight: 400;
   font-size: clamp(2.4rem, 7vw, 5.6rem);
   line-height: 0.95;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   color: var(--white);
   display: inline-block;
   width: fit-content;
@@ -280,9 +364,13 @@ body.on-light:not(.menu-open) .book-link {
   transition: transform 0.45s var(--ease), opacity 0.45s var(--ease), letter-spacing 0.45s var(--ease);
 }
 
+.overlay nav a[aria-current="page"] {
+  font-style: italic;
+}
+
 .overlay nav a:hover,
 .overlay nav a:focus-visible {
-  transform: translateX(18px) scale(1.04);
+  transform: translateX(18px);
   letter-spacing: -0.01em;
 }
 
@@ -315,7 +403,7 @@ body.on-light:not(.menu-open) .book-link {
   gap: 16px;
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -323,7 +411,7 @@ body.on-light:not(.menu-open) .book-link {
 .overlay-foot a {
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--white);
   border-bottom: 1px solid rgba(255, 255, 255, 0.35);
@@ -358,8 +446,9 @@ body.on-light:not(.menu-open) .book-link {
   pointer-events: none;
   background:
     radial-gradient(ellipse at 50% 42%, transparent 18%, rgba(5, 5, 7, 0.28) 62%, rgba(5, 5, 7, 0.78) 100%),
-    linear-gradient(to top, rgba(5, 5, 7, 0.72) 0%, transparent 38%),
-    linear-gradient(to bottom, rgba(5, 5, 7, 0.45) 0%, transparent 22%);
+    linear-gradient(to top, rgba(5, 5, 7, 0.78) 0%, transparent 42%),
+    linear-gradient(to bottom, rgba(5, 5, 7, 0.5) 0%, transparent 22%),
+    linear-gradient(to right, rgba(5, 5, 7, 0.5) 0%, transparent 46%);
 }
 
 .sector-rail {
@@ -379,10 +468,8 @@ body.on-light:not(.menu-open) .book-link {
   min-height: 34px;
   padding: 0 12px;
   border-radius: 999px;
-  background: var(--glass);
-  border: 1px solid var(--glass-line);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--obsidian);
+  border: 1px solid var(--obsidian-line);
   color: rgba(255, 255, 255, 0.78);
   white-space: nowrap;
   transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.35s var(--ease);
@@ -390,7 +477,7 @@ body.on-light:not(.menu-open) .book-link {
 
 .sector-pill:hover,
 .sector-pill.is-active {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(18, 20, 28, 0.92);
   border-color: rgba(255, 255, 255, 0.38);
   color: var(--white);
   transform: translateX(4px);
@@ -410,6 +497,7 @@ body.on-light:not(.menu-open) .book-link {
   font-size: 15px;
   line-height: 1.45;
   color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 2px 24px rgba(5, 5, 7, 0.7);
 }
 
 .micro-caption {
@@ -418,7 +506,7 @@ body.on-light:not(.menu-open) .book-link {
   max-width: 34ch;
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.5);
   min-height: 1.4em;
@@ -439,8 +527,13 @@ body.on-light:not(.menu-open) .book-link {
   font-weight: 400;
   font-style: normal;
   font-size: clamp(2.2rem, 5vw, 4.4rem);
-  line-height: 0.9;
+  line-height: 0.92;
   color: #ffffff;
+}
+
+.hero-type .line-1,
+.hero-type .line-2 {
+  text-shadow: 0 2px 28px rgba(5, 5, 7, 0.72);
 }
 
 .hero-type .line-2 {
@@ -450,8 +543,8 @@ body.on-light:not(.menu-open) .book-link {
   font-style: italic;
   font-weight: 400;
   font-size: clamp(3.8rem, 9vw, 8.2rem);
-  line-height: 0.86;
-  letter-spacing: -0.03em;
+  line-height: 0.88;
+  letter-spacing: -0.025em;
   color: #ffffff;
 }
 
@@ -472,7 +565,7 @@ body.on-light:not(.menu-open) .book-link {
   gap: 12px;
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.62);
 }
@@ -502,7 +595,7 @@ body.on-light:not(.menu-open) .book-link {
 .hero-book {
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   border-bottom: 1px solid rgba(255, 255, 255, 0.35);
   padding-bottom: 2px;
@@ -522,8 +615,8 @@ body.on-light:not(.menu-open) .book-link {
   font-family: var(--serif);
   font-weight: 400;
   font-size: clamp(2.4rem, 5.6vw, 5.4rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
 }
 
 .manifesto {
@@ -539,7 +632,7 @@ body.on-light:not(.menu-open) .book-link {
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -568,7 +661,7 @@ body.on-light:not(.menu-open) .book-link {
   font-family: var(--serif);
   font-weight: 400;
   font-size: clamp(2rem, 4vw, 3.4rem);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
 }
 
 .work-row {
@@ -594,7 +687,7 @@ body.on-light:not(.menu-open) .book-link {
 .work-head .sum {
   font-family: var(--mono);
   font-size: 12px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: var(--muted-ink);
 }
 
@@ -611,7 +704,7 @@ body.on-light:not(.menu-open) .book-link {
   font-size: 28px;
   line-height: 1;
   justify-self: end;
-  transition: transform 0.4s var(--ease);
+  transition: transform 0.32s var(--ease);
 }
 
 .work-row.is-open .plus {
@@ -621,7 +714,7 @@ body.on-light:not(.menu-open) .book-link {
 .work-drawer {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.55s var(--ease);
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .work-row.is-open .work-drawer {
@@ -662,7 +755,7 @@ body.on-light:not(.menu-open) .book-link {
   margin-top: 18px;
   font-family: var(--mono);
   font-size: 12px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   border-bottom: 1px solid rgba(9, 9, 11, 0.35);
   padding-bottom: 2px;
@@ -692,7 +785,7 @@ body.on-light:not(.menu-open) .book-link {
   font-family: var(--serif);
   font-size: clamp(4.4rem, 8vw, 8rem);
   line-height: 0.85;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   margin-bottom: 28px;
 }
 
@@ -722,8 +815,8 @@ body.on-light:not(.menu-open) .book-link {
   font-family: var(--serif);
   font-weight: 400;
   font-size: clamp(3.2rem, 8vw, 7.6rem);
-  line-height: 0.9;
-  letter-spacing: -0.035em;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
 }
 
 .close p {
@@ -759,7 +852,7 @@ body.on-light:not(.menu-open) .book-link {
 .mail-link {
   font-family: var(--mono);
   font-size: 13px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   border-bottom: 1px solid rgba(255, 255, 255, 0.3);
   padding-bottom: 2px;
 }
@@ -774,8 +867,13 @@ body.on-light:not(.menu-open) .book-link {
   gap: 24px;
 }
 
-.site-footer a:hover {
+.site-footer a:hover,
+.footer-links a[aria-current="page"] {
   color: var(--white);
+}
+
+.footer-links a[aria-current="page"] {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
 }
 
 .footer-links {
@@ -784,14 +882,14 @@ body.on-light:not(.menu-open) .book-link {
   gap: 10px 18px;
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .footer-meta {
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   justify-self: end;
   text-align: right;
@@ -825,8 +923,9 @@ body.on-light:not(.menu-open) .book-link {
   font-family: var(--serif);
   font-weight: 400;
   font-size: clamp(3rem, 7.2vw, 6.4rem);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 28px rgba(5, 5, 7, 0.78);
 }
 
 .page-hero h1 em {
@@ -838,6 +937,7 @@ body.on-light:not(.menu-open) .book-link {
   max-width: 42ch;
   color: var(--muted);
   font-size: 17px;
+  text-shadow: 0 2px 18px rgba(5, 5, 7, 0.7);
 }
 
 .chapter {
@@ -855,7 +955,7 @@ body.on-light:not(.menu-open) .book-link {
   font-family: var(--serif);
   font-weight: 400;
   font-size: clamp(2rem, 4vw, 3.4rem);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
 }
 
 .hair-row {
@@ -911,7 +1011,7 @@ body.on-light:not(.menu-open) .book-link {
 .faq-item .answer {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.45s var(--ease);
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .faq-item.is-open .answer {
@@ -960,7 +1060,13 @@ body.on-light:not(.menu-open) .book-link {
 
   .micro-caption {
     margin-left: 0;
-    max-width: none;
+    max-width: 34ch;
+  }
+
+  .overlay-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
 
   .sector-rail {
@@ -1052,8 +1158,20 @@ body.on-light:not(.menu-open) .book-link {
     min-height: 100dvh;
   }
 
-  .overlay a {
+  .overlay nav a {
     font-size: clamp(2.1rem, 12vw, 3.2rem);
+  }
+
+  .overlay-foot,
+  .overlay-foot a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
+  .topbar {
+    padding-top: 14px;
+    padding-bottom: 14px;
   }
 }
 
