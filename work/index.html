@@ -8,50 +8,208 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="logo" href="/"><i></i>Early Shift</a>
-  <ul class="links"><li><a href="/services/">What I build</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/work/" aria-current="page">Recent work</a></li><li><a href="/ai-in-90-minutes/">AI in 90 minutes</a></li><li><a href="/faq/">FAQ</a></li></ul>
-  <div class="row" style="gap:10px">
-    <a class="btn" href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a free call</a>
-    <details class="menu"><summary>Menu</summary><ul><li><a href="/">Home</a></li><li><a href="/services/">What I build</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/work/" aria-current="page">Recent work</a></li><li><a href="/ai-in-90-minutes/">AI in 90 minutes</a></li><li><a href="/faq/">FAQ</a></li></ul></details>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="wordmark" href="/">Early Shift</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/services/">What I build</a>
+      <a href="/how-it-works/">How it works</a>
+      <a href="/work/" aria-current="page">Recent work</a>
+      <a href="/ai-in-90-minutes/">AI in 90 minutes</a>
+      <a href="/faq/">FAQ</a>
+      <a class="book" href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a call</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/services/">What I build</a></li>
+        <li><a href="/how-it-works/">How it works</a></li>
+        <li><a href="/work/" aria-current="page">Recent work</a></li>
+        <li><a href="/ai-in-90-minutes/">AI in 90 minutes</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a call</a></li>
+      </ul>
+    </details>
   </div>
-</div></header>
-<main>
-<section class="phead"><div class="wrap"><div class="crumb">Recent work</div><h1>A few things I've <b>built lately</b>.</h1><p class="lede">Client names are kept private. Happy to walk through any of these on a call.</p></div></section>
-<section class="band" style="padding-top:0;border-top:0"><div class="wrap">
-  <div class="work" style="margin-top:0">
-    <div class="case"><div class="tag">Care · 10 homes · United Kingdom</div><h3>Overnight audits and an 8am briefing</h3>
-      <p>Reads the group's care-records software overnight, audits residents in turn, and has a plain list of what needs attention in each home ready for the morning handover.</p>
-      <dl><dt>Before</dt><dd>Managers checking records by hand, home by home</dd><dt>Now</dt><dd>One briefing per home, waiting at 8am</dd></dl></div>
-    <div class="case"><div class="tag">Sales and outreach</div><h3>An outreach engine that runs itself</h3>
-      <p>The system behind my own outreach. It finds the right prospects, writes a personal first line for each, sends at a safe pace, and sorts every reply so only interested people reach a human.</p>
-      <dl><dt>Before</dt><dd>Lists, copy-paste and a messy inbox</dd><dt>Now</dt><dd>Runs every morning; only warm replies come through</dd></dl></div>
-    <div class="case"><div class="tag">Venture capital</div><h3>Deal-pipeline CRM</h3>
-      <p>A pipeline for a venture investor to track companies from first look to decision, with every company, contact and next step in one place.</p>
-      <dl><dt>Before</dt><dd>Deals spread across email and notes</dd><dt>Now</dt><dd>One shared view of every deal and next step</dd></dl></div>
-    <div class="case"><div class="tag">Investment firm</div><h3>Business-development dashboard</h3>
-      <p>A live dashboard for a firm's business-development team, replacing a spreadsheet nobody trusted.</p>
-      <dl><dt>Before</dt><dd>A spreadsheet updated by whoever remembered</dd><dt>Now</dt><dd>A live view the team actually uses</dd></dl></div>
+</header>
+<main id="content">
+  <section class="page-open">
+    <div class="wrap grid">
+      <div class="cols-9">
+        <h1>Recent work</h1>
+        <p class="lead">Client names are kept private. I am happy to walk through any of these on a call.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" style="margin-top:48px">
+    <article class="case">
+      <div class="grid">
+        <div class="left-3">
+          <p class="case-meta">Care<br>10 homes<br>United Kingdom</p>
+        </div>
+        <div class="right-9">
+          <h2>Overnight audits and an 8am briefing</h2>
+          <p>Reads the group's care-records software overnight, audits residents in turn, and has a plain list of what needs attention in each home ready for the morning handover.</p>
+          <table>
+            <tbody>
+              <tr>
+                <th scope="row">Before</th>
+                <td>Managers checking records by hand, home by home</td>
+              </tr>
+              <tr>
+                <th scope="row">Now</th>
+                <td>One briefing per home, waiting at 8am</td>
+              </tr>
+            </tbody>
+          </table>
+          <figure class="specimen excerpt">
+            <div class="specimen-doc">
+              <div class="specimen-head">
+                <div class="specimen-title">Morning handover briefing, Home 3</div>
+                <div class="specimen-when">Tue 08:00</div>
+              </div>
+              <p class="specimen-sum">Night records checked: 31 residents. 4 items <span class="flag">need attention</span>.</p>
+              <div class="specimen-scroll">
+                <table aria-label="Excerpt of an example morning handover briefing, made up data">
+                  <thead>
+                    <tr>
+                      <th scope="col">Resident</th>
+                      <th scope="col">Check</th>
+                      <th scope="col">Finding</th>
+                      <th scope="col">For</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Resident">Room 4</td>
+                      <td data-label="Check">Repositioning chart</td>
+                      <td data-label="Finding">No entry recorded between 01:00 and 05:00</td>
+                      <td data-label="For">Night lead</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Resident">Room 17</td>
+                      <td data-label="Check">Care notes</td>
+                      <td data-label="Finding">Fall recorded at 03:40, no follow-up note yet</td>
+                      <td data-label="For">Home manager</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="specimen-foot">All other residents: records complete.</p>
+            </div>
+            <figcaption>Excerpt of an example 8am handover briefing. Made up data, same format as the real thing.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- Accounting case study: add here only when Jonathan supplies real details. Do not invent a case. -->
+
+    <article class="case">
+      <div class="grid">
+        <div class="left-3">
+          <p class="case-meta">Sales and outreach</p>
+        </div>
+        <div class="right-9">
+          <h2>An outreach engine that runs itself</h2>
+          <p>The system behind my own outreach. It finds the right prospects, writes a personal first line for each, sends at a safe pace, and sorts every reply so only interested people reach a human.</p>
+          <table>
+            <tbody>
+              <tr>
+                <th scope="row">Before</th>
+                <td>Lists, copy-paste and a messy inbox</td>
+              </tr>
+              <tr>
+                <th scope="row">Now</th>
+                <td>Runs every morning; only warm replies come through</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="grid">
+        <div class="left-3">
+          <p class="case-meta">Venture capital</p>
+        </div>
+        <div class="right-9">
+          <h2>Deal-pipeline CRM</h2>
+          <p>A pipeline for a venture investor to track companies from first look to decision, with every company, contact and next step in one place.</p>
+          <table>
+            <tbody>
+              <tr>
+                <th scope="row">Before</th>
+                <td>Deals spread across email and notes</td>
+              </tr>
+              <tr>
+                <th scope="row">Now</th>
+                <td>One shared view of every deal and next step</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="grid">
+        <div class="left-3">
+          <p class="case-meta">Investment firm</p>
+        </div>
+        <div class="right-9">
+          <h2>Business-development dashboard</h2>
+          <p>A live dashboard for a firm's business-development team, replacing a spreadsheet nobody trusted.</p>
+          <table>
+            <tbody>
+              <tr>
+                <th scope="row">Before</th>
+                <td>A spreadsheet updated by whoever remembered</td>
+              </tr>
+              <tr>
+                <th scope="row">Now</th>
+                <td>A live view the team actually uses</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <p class="contact">Happy to walk through any of these on a call. <a href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a free 30-minute call</a></p>
   </div>
-</div></section>
 </main>
-<section class="cta"><div class="wrap">
-  <div><h2>Tell me the job your team hates doing.</h2>
-  <p>In 30 minutes you'll know whether AI can take it on, roughly how it would work, and what it would cost. If AI isn't the answer, I'll say so.</p></div>
-  <a class="btn" href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a free call →</a>
-</div></section>
-<footer><div class="wrap">
-  <div><a class="logo" href="/" style="font-size:16px"><i></i>Early Shift</a>
-  <p style="margin:12px 0 0;max-width:36ch">Bespoke AI for businesses. Run by Jonathan Sinyor, independent consultant.</p>
-  <p style="margin:10px 0 0">© <span id="yr">2026</span> Early Shift</p></div>
-  <div><h4>Pages</h4><ul><li><a href="/services/">What I build</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/work/">Recent work</a></li><li><a href="/ai-in-90-minutes/">AI in 90 minutes</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
-  <div><h4>Get in touch</h4><ul><li><a href="mailto:jonathan@earlyshiftai.com">jonathan@earlyshiftai.com</a></li><li><a href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a free 30-minute call</a></li></ul></div>
-</div></footer>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-row">
+      <div class="footer-brand">
+        <a class="wordmark" href="/">Early Shift</a>
+        <p>Bespoke AI for businesses. Jonathan Sinyor, independent consultant.</p>
+      </div>
+      <div class="footer-contact">
+        <div><a href="mailto:jonathan@earlyshiftai.com">jonathan@earlyshiftai.com</a></div>
+        <div><a href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a free 30-minute call</a></div>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© <span id="yr">2026</span> Early Shift</span>
+      <a href="/services/">What I build</a>
+      <a href="/how-it-works/">How it works</a>
+      <a href="/work/">Recent work</a>
+      <a href="/ai-in-90-minutes/">AI in 90 minutes</a>
+      <a href="/faq/">FAQ</a>
+    </div>
+  </div>
+</footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </body>
 </html>
