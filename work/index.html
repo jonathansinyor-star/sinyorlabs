@@ -1,57 +1,196 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Recent work | Early Shift</title>
 <meta name="description" content="Recent AI builds: overnight care-home audits, a self-running outreach engine, a venture deal pipeline and a business-development dashboard.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="logo" href="/"><i></i>Early Shift</a>
-  <ul class="links"><li><a href="/services/">What I build</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/work/" aria-current="page">Recent work</a></li><li><a href="/ai-in-90-minutes/">AI in 90 minutes</a></li><li><a href="/faq/">FAQ</a></li></ul>
-  <div class="row" style="gap:10px">
-    <a class="btn" href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a free call</a>
-    <details class="menu"><summary>Menu</summary><ul><li><a href="/">Home</a></li><li><a href="/services/">What I build</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/work/" aria-current="page">Recent work</a></li><li><a href="/ai-in-90-minutes/">AI in 90 minutes</a></li><li><a href="/faq/">FAQ</a></li></ul></details>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="wordmark" href="/">
+      <svg class="mark" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="6.5" r="4.2" fill="none" stroke="#ECEAE4" stroke-width="1.2"/><path d="M2.8 6.5a4.2 4.2 0 0 1 8.4 0Z" fill="#FFB547"/><path d="M1.2 10.2h11.6" stroke="#ECEAE4" stroke-width="1.2"/></svg>
+      Early Shift
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/services/">What we build</a>
+      <a href="/how-it-works/">How it works</a>
+      <a href="/work/" aria-current="page">Recent work</a>
+      <a href="/ai-in-90-minutes/">AI in 90 minutes</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn header-book" href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a call</a>
+    <button class="menu-btn" type="button" aria-controls="menu-panel">Menu</button>
   </div>
-</div></header>
-<main>
-<section class="phead"><div class="wrap"><div class="crumb">Recent work</div><h1>A few things I've <b>built lately</b>.</h1><p class="lede">Client names are kept private. Happy to walk through any of these on a call.</p></div></section>
-<section class="band" style="padding-top:0;border-top:0"><div class="wrap">
-  <div class="work" style="margin-top:0">
-    <div class="case"><div class="tag">Care · 10 homes · United Kingdom</div><h3>Overnight audits and an 8am briefing</h3>
-      <p>Reads the group's care-records software overnight, audits residents in turn, and has a plain list of what needs attention in each home ready for the morning handover.</p>
-      <dl><dt>Before</dt><dd>Managers checking records by hand, home by home</dd><dt>Now</dt><dd>One briefing per home, waiting at 8am</dd></dl></div>
-    <div class="case"><div class="tag">Sales and outreach</div><h3>An outreach engine that runs itself</h3>
-      <p>The system behind my own outreach. It finds the right prospects, writes a personal first line for each, sends at a safe pace, and sorts every reply so only interested people reach a human.</p>
-      <dl><dt>Before</dt><dd>Lists, copy-paste and a messy inbox</dd><dt>Now</dt><dd>Runs every morning; only warm replies come through</dd></dl></div>
-    <div class="case"><div class="tag">Venture capital</div><h3>Deal-pipeline CRM</h3>
-      <p>A pipeline for a venture investor to track companies from first look to decision, with every company, contact and next step in one place.</p>
-      <dl><dt>Before</dt><dd>Deals spread across email and notes</dd><dt>Now</dt><dd>One shared view of every deal and next step</dd></dl></div>
-    <div class="case"><div class="tag">Investment firm</div><h3>Business-development dashboard</h3>
-      <p>A live dashboard for a firm's business-development team, replacing a spreadsheet nobody trusted.</p>
-      <dl><dt>Before</dt><dd>A spreadsheet updated by whoever remembered</dd><dt>Now</dt><dd>A live view the team actually uses</dd></dl></div>
+  <div class="menu-panel" id="menu-panel">
+    <a href="/">Home</a>
+    <a href="/services/">What we build</a>
+    <a href="/how-it-works/">How it works</a>
+    <a href="/work/" aria-current="page">Recent work</a>
+    <a href="/ai-in-90-minutes/">AI in 90 minutes</a>
+    <a href="/faq/">FAQ</a>
+    <a class="btn" href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a call</a>
   </div>
-</div></section>
+</header>
+<main id="content">
+<section class="page-head night">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>Recent work</h1>
+    <p class="lead">Client names are kept private. We are happy to walk through any of these on a call.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <article class="case reveal">
+      <div class="meta">
+        <p class="place">Care · 10 homes · United Kingdom</p>
+        <h2>Overnight audits and an 8am briefing</h2>
+        <p class="desc">Reads the group’s care-records software overnight, audits residents in turn, and has a plain list of what needs attention in each home ready for the morning handover.</p>
+        <div class="pair">
+          <div class="before"><span class="k">Before</span>Managers checking records by hand, home by home</div>
+          <div class="now"><span class="k">Now</span>One briefing per home, waiting at 8am</div>
+        </div>
+      </div>
+      <div class="vis">
+        <figure class="artifact light">
+          <div class="artifact-chrome"><span class="title">Morning handover briefing, Home 3</span><span class="when mono">Tue 08:00</span></div>
+          <div class="artifact-body">
+            <p class="sum">Night records checked: 31 residents. 4 items need attention.</p>
+            <table>
+              <thead><tr><th>Room</th><th>Finding</th><th>For</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">Room 4</td><td>No entry recorded between 01:00 and 05:00</td><td class="owner">Night lead</td></tr>
+                <tr><td class="mono">Room 17</td><td>Fall recorded at 03:40, no follow-up note yet</td><td class="owner">Home manager</td></tr>
+              </tbody>
+            </table>
+            <p class="foot">All other residents: records complete.</p>
+          </div>
+        </figure>
+        <p class="small" style="margin-top:12px">Example data, same format as the real thing.</p>
+      </div>
+    </article>
+
+    <article class="case flip reveal">
+      <div class="meta">
+        <p class="place">Sales and outreach</p>
+        <h2>An outreach engine that runs itself</h2>
+        <p class="desc">The system behind our own outreach. It finds the right prospects, writes a personal first line for each, sends at a safe pace, and sorts every reply so only interested people reach a human.</p>
+        <div class="pair">
+          <div class="before"><span class="k">Before</span>Lists, copy-paste and a messy inbox</div>
+          <div class="now"><span class="k">Now</span>Runs every morning; only warm replies come through</div>
+        </div>
+      </div>
+      <div class="vis">
+        <figure class="artifact light">
+          <div class="artifact-chrome"><span class="title">Reply sorting</span><span class="when mono">08:00</span></div>
+          <div class="artifact-body reply-list">
+            <div><span>Interested reply</span><span class="chip chip-ok">Passed to a person</span></div>
+            <div><span>Not now</span><span class="chip chip-wait">Held</span></div>
+            <div><span>Out of office</span><span class="chip chip-wait">Waiting</span></div>
+            <div><span>Unsubscribe</span><span class="chip chip-ok">Removed</span></div>
+          </div>
+        </figure>
+        <p class="small" style="margin-top:12px">Example data, same format as the real thing.</p>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <div class="meta">
+        <p class="place">Venture capital</p>
+        <h2>Deal-pipeline CRM</h2>
+        <p class="desc">A pipeline for a venture investor to track companies from first look to decision, with every company, contact and next step in one place.</p>
+        <div class="pair">
+          <div class="before"><span class="k">Before</span>Deals spread across email and notes</div>
+          <div class="now"><span class="k">Now</span>One shared view of every deal and next step</div>
+        </div>
+      </div>
+      <div class="vis">
+        <figure class="artifact light">
+          <div class="artifact-chrome"><span class="title">Deal pipeline</span><span class="when mono">Shared view</span></div>
+          <div class="artifact-body">
+            <div class="pipe-mini">
+              <div class="box"><strong>First look</strong>Company, contact, source</div>
+              <div class="connector" aria-hidden="true"><span></span></div>
+              <div class="box"><strong>In review</strong>Notes and next step</div>
+              <div class="connector" aria-hidden="true"><span></span></div>
+              <div class="box"><strong>Decision</strong>Proceed or pass</div>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </article>
+
+    <article class="case flip reveal">
+      <div class="meta">
+        <p class="place">Investment firm</p>
+        <h2>Business-development dashboard</h2>
+        <p class="desc">A live dashboard for a firm’s business-development team, replacing a spreadsheet nobody trusted.</p>
+        <div class="pair">
+          <div class="before"><span class="k">Before</span>A spreadsheet updated by whoever remembered</div>
+          <div class="now"><span class="k">Now</span>A live view the team actually uses</div>
+        </div>
+      </div>
+      <div class="vis">
+        <figure class="artifact light">
+          <div class="artifact-chrome"><span class="title">Business development</span><span class="when mono">Live</span></div>
+          <div class="artifact-body">
+            <table class="dash-table">
+              <thead><tr><th>Item</th><th>Owner</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Open conversations</td><td class="owner">BD team</td><td><span class="chip chip-ok">Current</span></td></tr>
+                <tr><td>Follow-ups due</td><td class="owner">BD team</td><td><span class="chip chip-wait">Needs attention</span></td></tr>
+                <tr><td>Meetings this week</td><td class="owner">BD team</td><td><span class="chip chip-ok">Checked</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+      </div>
+    </article>
+  </div>
+</section>
 </main>
-<section class="cta"><div class="wrap">
-  <div><h2>Tell me the job your team hates doing.</h2>
-  <p>In 30 minutes you'll know whether AI can take it on, roughly how it would work, and what it would cost. If AI isn't the answer, I'll say so.</p></div>
-  <a class="btn" href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a free call →</a>
-</div></section>
-<footer><div class="wrap">
-  <div><a class="logo" href="/" style="font-size:16px"><i></i>Early Shift</a>
-  <p style="margin:12px 0 0;max-width:36ch">Bespoke AI for businesses. Run by Jonathan Sinyor, independent consultant.</p>
-  <p style="margin:10px 0 0">© <span id="yr">2026</span> Early Shift</p></div>
-  <div><h4>Pages</h4><ul><li><a href="/services/">What I build</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/work/">Recent work</a></li><li><a href="/ai-in-90-minutes/">AI in 90 minutes</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
-  <div><h4>Get in touch</h4><ul><li><a href="mailto:jonathan@earlyshiftai.com">jonathan@earlyshiftai.com</a></li><li><a href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a free 30-minute call</a></li></ul></div>
-</div></footer>
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<section class="cta-band night">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>Tell us the job your team hates doing</h2>
+    <p>In 30 minutes you will know whether AI can take it on, roughly how it would work, and what it would cost. If AI is not the answer, we will say so.</p>
+    <a class="btn" href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a free 30&#8209;minute call</a>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap footer-grid">
+    <div>
+      <a class="wordmark" href="/">
+        <svg class="mark" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="6.5" r="4.2" fill="none" stroke="#ECEAE4" stroke-width="1.2"/><path d="M2.8 6.5a4.2 4.2 0 0 1 8.4 0Z" fill="#FFB547"/><path d="M1.2 10.2h11.6" stroke="#ECEAE4" stroke-width="1.2"/></svg>
+        Early Shift
+      </a>
+      <p>Bespoke AI for businesses.</p>
+    </div>
+    <ul>
+      <li><a href="/services/">What we build</a></li>
+      <li><a href="/how-it-works/">How it works</a></li>
+      <li><a href="/work/">Recent work</a></li>
+      <li><a href="/ai-in-90-minutes/">AI in 90 minutes</a></li>
+      <li><a href="/faq/">FAQ</a></li>
+    </ul>
+    <ul>
+      <li><a href="mailto:jonathan@earlyshiftai.com">jonathan@earlyshiftai.com</a></li>
+      <li><a href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a free 30&#8209;minute call</a></li>
+    </ul>
+  </div>
+  <div class="wrap footer-copy">© 2026 Early Shift</div>
+</footer>
+<div class="sticky-book"><a class="btn" href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a free 30&#8209;minute call</a></div>
+<script src="/assets/site.js"></script>
 </body>
 </html>
