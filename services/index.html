@@ -8,142 +8,197 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="grain" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <button class="menu-pill" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-overlay">
-      <span class="bars" aria-hidden="true"><i></i><i></i></span>
-      Menu
-    </button>
-    <a class="wordmark" href="/">Early Shift</a>
-    <div class="top-right">
-      <span class="ldn-time" data-ldn>LDN 00:00</span>
-      <a class="book-link" href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a call</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <span class="brand-name">Early Shift</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="/services/" aria-current="page">Services</a>
+        <a href="/how-it-works/">How It Works</a>
+        <a href="/work/">Work</a>
+        <a href="/ai-in-90-minutes/">AI in 90 Min</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-dark" href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a Call</a>
+        <button class="nav-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-drawer" aria-label="Open menu">
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <div class="overlay" id="site-overlay" data-overlay aria-hidden="true">
-    <nav aria-label="Primary">
+  <div class="nav-drawer" id="site-drawer" data-overlay aria-hidden="true">
+    <nav aria-label="Mobile">
       <a href="/">Home</a>
-      <a href="/services/">Services</a>
-      <a href="/work/">Work</a>
+      <a href="/services/" aria-current="page">Services</a>
       <a href="/how-it-works/">How It Works</a>
-      <a href="/ai-in-90-minutes/">AI in 90 Minutes</a>
+      <a href="/work/">Work</a>
+      <a href="/ai-in-90-minutes/">AI in 90 Min</a>
       <a href="/faq/">FAQ</a>
     </nav>
-    <div class="overlay-foot">
-      <span>Bespoke AI systems</span>
-      <a href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a 30-minute call</a>
-    </div>
+    <a class="btn btn-dark btn-pill" href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a Call</a>
   </div>
 
   <main id="main">
     <section class="page-hero">
-      <div class="page-stage"><canvas data-ambient-canvas></canvas></div>
-      <div class="hero-vignette" aria-hidden="true"></div>
-      <div class="page-hero-copy">
-        <h1>Systems built around the <em>live work</em>.</h1>
+      <div class="wrap">
+        <div class="kicker">Services</div>
+        <h1>Systems built around the live work.</h1>
         <p class="lede">Each build is specified for one business. Usually one or two systems. The team learns new software only when the job requires it.</p>
       </div>
     </section>
 
     <section class="chapter">
-      <h2>What we build</h2>
-      <div class="hair-row">
-        <div class="mono-label">01</div>
-        <h3>Outreach and pipelines</h3>
-        <p>The right prospects found, a first line written for each, sent at a safe pace, and replies sorted so a person only sees the ones that matter.</p>
+      <div class="wrap">
+        <h2>What we build</h2>
+        <div class="rule-list">
+          <article class="rule-row">
+            <div class="kicker">01</div>
+            <h3>Outreach and pipelines</h3>
+            <p>The right prospects found, a first line written for each, sent at a safe pace, and replies sorted so a person only sees the ones that matter.</p>
+          </article>
+          <article class="rule-row">
+            <div class="kicker">02</div>
+            <h3>Daily briefings</h3>
+            <p>One screen, or one 8am note, that says what happened yesterday and what needs a person today.</p>
+          </article>
+          <article class="rule-row">
+            <div class="kicker">03</div>
+            <h3>Reporting and checks</h3>
+            <p>The weekly report, client update, or compliance check that someone currently copies together by hand.</p>
+          </article>
+          <article class="rule-row">
+            <div class="kicker">04</div>
+            <h3>Assistants on internal files</h3>
+            <p>A question in plain English, answered from policies, records, or the inbox, with the source attached.</p>
+          </article>
+          <article class="rule-row">
+            <div class="kicker">05</div>
+            <h3>Admin between tools</h3>
+            <p>Forms, inboxes, spreadsheets, and calendars passing the same record, so nothing is typed twice.</p>
+          </article>
+        </div>
       </div>
-      <div class="hair-row">
-        <div class="mono-label">02</div>
-        <h3>Daily briefings</h3>
-        <p>One screen, or one 8am note, that says what happened yesterday and what needs a person today.</p>
-      </div>
-      <div class="hair-row">
-        <div class="mono-label">03</div>
-        <h3>Reporting and checks</h3>
-        <p>The weekly report, client update, or compliance check that someone currently copies together by hand.</p>
-      </div>
-      <div class="hair-row">
-        <div class="mono-label">04</div>
-        <h3>Assistants on internal files</h3>
-        <p>A question in plain English, answered from policies, records, or the inbox, with the source attached.</p>
-      </div>
-      <div class="hair-row">
-        <div class="mono-label">05</div>
-        <h3>Admin between tools</h3>
-        <p>Forms, inboxes, spreadsheets, and calendars passing the same record, so nothing is typed twice.</p>
+    </section>
+
+    <section class="chapter section-ivory">
+      <div class="wrap">
+        <h2>Accounting firms</h2>
+        <div class="rule-list">
+          <article class="rule-row">
+            <div class="kicker">A1</div>
+            <h3>Document chasing</h3>
+            <p>Reminders go out before each deadline. The firm sees who still owes what.</p>
+          </article>
+          <article class="rule-row">
+            <div class="kicker">A2</div>
+            <h3>Trial balance and audit prep</h3>
+            <p>Ledger lines mapped into working papers, with exceptions listed for review.</p>
+          </article>
+          <article class="rule-row">
+            <div class="kicker">A3</div>
+            <h3>Client onboarding</h3>
+            <p>Intake packs assembled from the same source the team already uses. Nothing goes to a client until a person at the firm approves it.</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="chapter">
-      <h2>Accounting firms</h2>
-      <div class="hair-row">
-        <div class="mono-label">A1</div>
-        <h3>Document chasing</h3>
-        <p>Reminders go out before each deadline. The firm sees who still owes what.</p>
-      </div>
-      <div class="hair-row">
-        <div class="mono-label">A2</div>
-        <h3>Trial balance and audit prep</h3>
-        <p>Ledger lines mapped into working papers, with exceptions listed for review.</p>
-      </div>
-      <div class="hair-row">
-        <div class="mono-label">A3</div>
-        <h3>Client onboarding</h3>
-        <p>Intake packs assembled from the same source the team already uses. Nothing goes to a client until a person at the firm approves it.</p>
+      <div class="wrap">
+        <h2>UK care homes</h2>
+        <div class="rule-list">
+          <article class="rule-row">
+            <div class="kicker">C1</div>
+            <h3>Overnight record checks</h3>
+            <p>Care notes, fluid charts, and repositioning records read overnight. Gaps listed for the right person.</p>
+          </article>
+          <article class="rule-row">
+            <div class="kicker">C2</div>
+            <h3>CQC ready summaries</h3>
+            <p>Audit results gathered into one place before a visit. Inspection work starts from a complete list.</p>
+          </article>
+          <article class="rule-row">
+            <div class="kicker">C3</div>
+            <h3>Shift handovers</h3>
+            <p>A morning briefing per home. What happened yesterday, and what needs attention before the next shift.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="chapter">
-      <h2>UK care homes</h2>
-      <div class="hair-row">
-        <div class="mono-label">C1</div>
-        <h3>Overnight record checks</h3>
-        <p>Care notes, fluid charts, and repositioning records read overnight. Gaps listed for the right person.</p>
-      </div>
-      <div class="hair-row">
-        <div class="mono-label">C2</div>
-        <h3>CQC ready summaries</h3>
-        <p>Audit results gathered into one place before a visit. Inspection work starts from a complete list.</p>
-      </div>
-      <div class="hair-row">
-        <div class="mono-label">C3</div>
-        <h3>Shift handovers</h3>
-        <p>A morning briefing per home. What happened yesterday, and what needs attention before the next shift.</p>
+    <section class="band">
+      <div class="wrap">
+        <h2>Built on the accounts you already use.</h2>
+        <p class="section-lead">Google or Microsoft, the CRM, the industry software. Data stays where the business already keeps it.</p>
+        <div class="band-grid">
+          <article>
+            <div class="kicker">01</div>
+            <h3>Client accounts</h3>
+            <p>The system runs where the team already works. Nobody on the client side needs to touch code.</p>
+          </article>
+          <article>
+            <div class="kicker">02</div>
+            <h3>Read only first</h3>
+            <p>Sensitive systems start read only. Nothing is sent outside the team until the client has checked it works.</p>
+          </article>
+          <article>
+            <div class="kicker">03</div>
+            <h3>A person signs off</h3>
+            <p>The system prepares the work. A person still approves anything that leaves the building.</p>
+          </article>
+        </div>
       </div>
     </section>
   </main>
 
-  <section class="close page-close">
-    <h2>Start the early shift.</h2>
-    <p>Thirty minutes on the live workflow. We will say if AI is the wrong tool.</p>
-    <div class="close-actions">
-      <a class="btn-solid" href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a 30-minute call</a>
-      <a class="mail-link" href="mailto:jonathan@earlyshiftai.com">jonathan@earlyshiftai.com</a>
+  <section class="close">
+    <div class="wrap">
+      <div class="close-card">
+        <div class="close-copy">
+          <h2>Start the early shift.</h2>
+          <p>Thirty minutes on the live workflow. We will say if AI is the wrong tool.</p>
+          <a class="btn btn-dark btn-pill" href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a Call</a>
+        </div>
+        <div class="close-art" aria-hidden="true">
+          <picture>
+            <source srcset="/assets/images/hero-sculpture.webp" type="image/webp">
+            <img src="/assets/images/hero-sculpture.png" alt="" width="2880" height="1620">
+          </picture>
+        </div>
+      </div>
     </div>
   </section>
 
   <footer class="site-footer">
-    <div>Early Shift<br>Bespoke AI systems for businesses.</div>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="/">Home</a>
-      <a href="/services/">Services</a>
-      <a href="/how-it-works/">How It Works</a>
-      <a href="/work/">Work</a>
-      <a href="/ai-in-90-minutes/">AI in 90 Minutes</a>
-      <a href="/faq/">FAQ</a>
-    </nav>
-    <div class="footer-meta">© <span data-year>2026</span> Early Shift</div>
+    <div class="wrap">
+      <div class="footer-top">
+        <p class="footer-tag">Bespoke AI systems for businesses.</p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/services/">Services</a>
+          <a href="/how-it-works/">How It Works</a>
+          <a href="/work/">Work</a>
+          <a href="/ai-in-90-minutes/">AI in 90 Minutes</a>
+          <a href="/faq/">FAQ</a>
+          <a href="mailto:jonathan@earlyshiftai.com">jonathan@earlyshiftai.com</a>
+        </nav>
+      </div>
+      <div class="footer-meta">
+        <span>Early Shift</span>
+        <span>© <span data-year>2026</span> Early Shift</span>
+      </div>
+    </div>
   </footer>
 
-  <script type="module" src="/assets/site.js"></script>
+  <script src="/assets/site.js"></script>
 </body>
 </html>
