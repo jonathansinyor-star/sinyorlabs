@@ -1,4 +1,4 @@
-/* Early Shift — shared styles. Deep sea ground, sky lines, signal pink for the one action. Hanken Grotesk. */
+/* Early Shift: shared styles. Deep sea ground, sky lines, signal pink for the one action. Hanken Grotesk. */
 :root{color-scheme:dark;--bg:#0a2540;--bg2:#0d2d4d;--bg3:#103459;--ink:#fff;--soft:#b9cde2;--sky:#8fd3ff;--pink:#ff5c8a;--line:rgba(143,211,255,.22)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
@@ -137,7 +137,7 @@ details{border-bottom:1px solid var(--line);padding:6px 0}
 summary{cursor:pointer;list-style:none;font-size:19px;font-weight:600;padding:14px 32px 14px 0;position:relative}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:24px;color:var(--sky);font-weight:300}
-details[open] summary::after{content:"–"}
+details[open] summary::after{content:"-"}
 details p{margin:0 0 16px;color:var(--soft)}
 
 /* closing call to action */
