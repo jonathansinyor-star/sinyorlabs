@@ -1,81 +1,64 @@
 /* Early Shift. Warm editorial studio. Static CSS, no build. */
 
 @font-face {
-  font-family: "Newsreader";
-  src: url("/assets/fonts/newsreader-400.woff2") format("woff2");
+  font-family: "Mazius Display";
+  src: url("/assets/fonts/mazius-display-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Newsreader";
-  src: url("/assets/fonts/newsreader-400-italic.woff2") format("woff2");
+  font-family: "Mazius Display";
+  src: url("/assets/fonts/mazius-display-extraitalic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Switzer";
-  src: url("/assets/fonts/switzer-400.woff2") format("woff2");
+  font-family: "Familjen Grotesk";
+  src: url("/assets/fonts/familjen-grotesk-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Switzer";
-  src: url("/assets/fonts/switzer-500.woff2") format("woff2");
+  font-family: "Familjen Grotesk";
+  src: url("/assets/fonts/familjen-grotesk-500.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Switzer";
-  src: url("/assets/fonts/switzer-600.woff2") format("woff2");
+  font-family: "Familjen Grotesk";
+  src: url("/assets/fonts/familjen-grotesk-600.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/assets/fonts/ibm-plex-mono-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/assets/fonts/ibm-plex-mono-500.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
-  --cream: #f3f1ea;
-  --ivory: #f8f7f2;
-  --nav: #f7f5ef;
-  --stone: #eae7dc;
-  --white: #ffffff;
-  --ink: #181816;
-  --muted: #57554e;
-  --line: rgba(24, 24, 22, 0.12);
+  --cream: #faf7ef;
+  --ivory: #faf7ef;
+  --nav: #faf7ef;
+  --stone: #f3efe4;
+  --white: #fffdf8;
+  --ink: #23231f;
+  --muted: #747467;
+  --line: rgba(35, 35, 31, 0.14);
   --olive: #6b7f41;
   --olive-deep: #4e5f2d;
   --olive-soft: #8ea35e;
   --rust: #a64b2a;
   --band: #181a17;
-  --band-ink: #f3f1ea;
-  --band-muted: rgba(243, 241, 234, 0.72);
-  --band-line: rgba(243, 241, 234, 0.14);
-  --serif: "Newsreader", "Times New Roman", serif;
-  --sans: "Switzer", "Segoe UI", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --band-ink: #faf7ef;
+  --band-muted: rgba(250, 247, 239, 0.72);
+  --band-line: rgba(250, 247, 239, 0.14);
+  --serif: "Mazius Display", "Times New Roman", serif;
+  --sans: "Familjen Grotesk", "Segoe UI", sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --pad: clamp(20px, 4.2vw, 56px);
   --max: 1180px;
@@ -103,8 +86,8 @@ body {
 body {
   font-family: var(--sans);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: 18px;
+  line-height: 1.5;
   background: var(--cream);
   color: var(--ink);
   overflow-x: clip;
@@ -180,20 +163,13 @@ button {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   justify-self: start;
   min-width: 0;
 }
 
-.brand-mark {
-  width: 22px;
-  height: 22px;
-  flex: 0 0 auto;
-}
-
 .brand-name {
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: 24px;
   letter-spacing: -0.025em;
   line-height: 1;
 }
@@ -206,7 +182,7 @@ button {
 }
 
 .nav-desktop a {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--ink);
 }
@@ -243,20 +219,21 @@ button {
 }
 
 .btn-dark:hover {
-  background: #2a2a26;
+  background: #2f2f2a;
 }
 
 .btn-pill {
   border-radius: 999px;
   min-height: 46px;
   padding: 0 22px;
+  font-size: 16px;
 }
 
 .text-link {
   font-size: 15px;
   font-weight: 500;
   color: var(--ink);
-  border-bottom: 1px solid rgba(24, 24, 22, 0.28);
+  border-bottom: 1px solid rgba(35, 35, 31, 0.28);
   padding-bottom: 1px;
 }
 
@@ -319,8 +296,6 @@ button {
 
 .hero {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   min-height: calc(100dvh - var(--header));
   background: var(--cream);
   overflow: hidden;
@@ -332,37 +307,9 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(36px, 7vh, 72px) var(--pad) clamp(28px, 5vh, 48px);
-  max-width: 680px;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: stretch;
-  width: fit-content;
-  margin-bottom: 22px;
-  border: 1px solid var(--line);
-  background: var(--white);
-}
-
-.eyebrow-tag {
-  background: var(--rust);
-  color: #f8f7f2;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 7px 10px;
-  white-space: nowrap;
-}
-
-.eyebrow-text {
-  font-size: 13px;
-  color: var(--muted);
-  padding: 7px 12px;
-  display: flex;
-  align-items: center;
+  width: min(700px, 54%);
+  min-height: calc(100dvh - var(--header));
+  padding: clamp(48px, 9vh, 96px) var(--pad) clamp(48px, 8vh, 80px);
 }
 
 .hero h1,
@@ -372,13 +319,13 @@ button {
   font-family: var(--serif);
   font-weight: 400;
   letter-spacing: -0.025em;
-  line-height: 1.06;
+  line-height: 1.03;
   color: var(--ink);
 }
 
 .hero h1 {
-  font-size: clamp(2.45rem, 4.7vw, 4.15rem);
-  max-width: 16.8ch;
+  font-size: clamp(2.7rem, 4.8vw, 4.25rem);
+  max-width: none;
 }
 
 .hero h1 em,
@@ -389,8 +336,8 @@ button {
 
 .lede {
   margin: 20px 0 0;
-  max-width: 38ch;
-  font-size: 18px;
+  max-width: 36ch;
+  font-size: 19px;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -403,46 +350,24 @@ button {
   margin-top: 28px;
 }
 
-.hero-proof {
-  margin-top: auto;
-  padding-top: 48px;
-}
-
-.hero-proof p {
-  margin: 0 0 12px;
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.sector-marks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 18px;
-}
-
-.sector-marks span {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
 .hero-art {
-  position: relative;
-  min-height: 420px;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .hero-art img {
   position: absolute;
-  right: -12%;
-  bottom: -16%;
-  width: 128%;
+  left: 44.5%;
+  top: 25%;
+  width: 79%;
   max-width: none;
   height: auto;
   pointer-events: none;
   will-change: transform;
+  -webkit-mask-image: radial-gradient(ellipse 90% 92% at 74% 70%, #000 64%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 92% at 74% 70%, #000 64%, transparent 100%);
 }
 
 /* Sections */
@@ -477,7 +402,7 @@ button {
   font-family: var(--serif);
   font-weight: 400;
   letter-spacing: -0.025em;
-  line-height: 1.06;
+  line-height: 1.03;
   font-size: clamp(2rem, 4vw, 3.15rem);
 }
 
@@ -485,7 +410,8 @@ button {
   margin: 16px 0 0;
   max-width: 54ch;
   color: var(--muted);
-  font-size: 17px;
+  font-size: 18px;
+  line-height: 1.5;
 }
 
 .section-lead.center {
@@ -498,7 +424,7 @@ button {
   font-family: var(--serif);
   font-size: clamp(2.1rem, 4.4vw, 3.4rem);
   letter-spacing: -0.025em;
-  line-height: 1.06;
+  line-height: 1.03;
 }
 
 .split {
@@ -511,11 +437,10 @@ button {
 }
 
 .kicker {
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--muted);
 }
 
@@ -523,6 +448,7 @@ button {
   margin: 0 0 16px;
   max-width: 58ch;
   font-size: 18px;
+  line-height: 1.5;
   color: var(--ink);
 }
 
@@ -558,6 +484,8 @@ button {
 .rule-row p {
   margin: 0;
   color: var(--muted);
+  font-size: 17px;
+  line-height: 1.5;
 }
 
 .rule-row a {
@@ -565,7 +493,7 @@ button {
   margin-top: 12px;
   font-size: 14px;
   font-weight: 500;
-  border-bottom: 1px solid rgba(24, 24, 22, 0.28);
+  border-bottom: 1px solid rgba(35, 35, 31, 0.28);
 }
 
 .tile-grid {
@@ -611,7 +539,7 @@ button {
   font-family: var(--serif);
   font-weight: 400;
   letter-spacing: -0.025em;
-  line-height: 1.06;
+  line-height: 1.03;
   font-size: clamp(2rem, 4vw, 3.15rem);
   max-width: 14ch;
 }
@@ -679,7 +607,8 @@ button {
   margin: 16px 0 24px;
   max-width: 36ch;
   color: var(--muted);
-  font-size: 17px;
+  font-size: 18px;
+  line-height: 1.5;
 }
 
 .close-art {
@@ -689,11 +618,13 @@ button {
 
 .close-art img {
   position: absolute;
-  right: -18%;
-  bottom: -28%;
-  width: 130%;
+  right: -22%;
+  bottom: -34%;
+  width: 150%;
   max-width: none;
   pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 86% 88% at 72% 68%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 86% 88% at 72% 68%, #000 62%, transparent 100%);
 }
 
 .site-footer {
@@ -739,9 +670,9 @@ button {
   gap: 16px;
   padding-top: 20px;
   border-top: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
   color: var(--muted);
 }
 
@@ -771,7 +702,7 @@ button {
 }
 
 .page-hero .lede a {
-  border-bottom: 1px solid rgba(24, 24, 22, 0.28);
+  border-bottom: 1px solid rgba(35, 35, 31, 0.28);
 }
 
 .chapter {
@@ -844,6 +775,10 @@ button {
     --header: 64px;
   }
 
+  body {
+    font-size: 17px;
+  }
+
   .header-inner {
     grid-template-columns: 1fr auto;
   }
@@ -903,37 +838,42 @@ button {
     font-family: var(--sans);
     font-size: 16px;
     border-bottom: 0;
+    border-radius: 999px;
   }
 
   .hero {
-    grid-template-columns: 1fr;
     min-height: 0;
   }
 
   .hero-copy {
+    width: auto;
     max-width: none;
-    padding-bottom: 12px;
+    min-height: 0;
+    padding: 36px var(--pad) 8px;
     justify-content: flex-start;
   }
 
   .hero h1 {
     max-width: 16ch;
-    font-size: clamp(2.15rem, 9.4vw, 2.7rem);
+    font-size: clamp(2.35rem, 10vw, 2.85rem);
   }
 
-  .hero-proof {
-    margin-top: 36px;
-    padding-top: 0;
+  .lede {
+    font-size: 18px;
   }
 
   .hero-art {
-    min-height: 340px;
+    position: relative;
+    inset: auto;
+    min-height: 360px;
   }
 
   .hero-art img {
-    right: -28%;
-    bottom: -8%;
-    width: 142%;
+    left: auto;
+    top: auto;
+    right: -18%;
+    bottom: -16%;
+    width: 138%;
   }
 
   .split,
@@ -962,23 +902,11 @@ button {
   .close-art {
     min-height: 220px;
   }
-
-  .eyebrow {
-    max-width: 100%;
-  }
-
-  .eyebrow-text {
-    line-height: 1.35;
-  }
 }
 
 @media (max-width: 520px) {
   .brand-name {
-    font-size: 20px;
-  }
-
-  .lede {
-    font-size: 16px;
+    font-size: 22px;
   }
 }
 
