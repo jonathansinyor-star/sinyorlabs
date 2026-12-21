@@ -1,41 +1,17 @@
 /* Early Shift. Warm editorial studio. Static CSS, no build. */
 
 @font-face {
-  font-family: "Mazius Display";
-  src: url("/assets/fonts/mazius-display-regular.woff2") format("woff2");
+  font-family: "Satoshi";
+  src: url("/assets/fonts/satoshi-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Mazius Display";
-  src: url("/assets/fonts/mazius-display-extraitalic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Familjen Grotesk";
-  src: url("/assets/fonts/familjen-grotesk-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Familjen Grotesk";
-  src: url("/assets/fonts/familjen-grotesk-500.woff2") format("woff2");
+  font-family: "Satoshi";
+  src: url("/assets/fonts/satoshi-500.woff2") format("woff2");
   font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Familjen Grotesk";
-  src: url("/assets/fonts/familjen-grotesk-600.woff2") format("woff2");
-  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
@@ -57,8 +33,7 @@
   --band-ink: #faf7ef;
   --band-muted: rgba(250, 247, 239, 0.72);
   --band-line: rgba(250, 247, 239, 0.14);
-  --serif: "Mazius Display", "Times New Roman", serif;
-  --sans: "Familjen Grotesk", "Segoe UI", sans-serif;
+  --sans: "Satoshi", "Segoe UI", sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --pad: clamp(20px, 4.2vw, 56px);
   --max: 1180px;
@@ -168,9 +143,10 @@ button {
 }
 
 .brand-name {
-  font-family: var(--serif);
-  font-size: 24px;
-  letter-spacing: -0.025em;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 
@@ -316,22 +292,16 @@ button {
 .page-hero h1,
 .display {
   margin: 0;
-  font-family: var(--serif);
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 1.03;
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
   color: var(--ink);
 }
 
 .hero h1 {
-  font-size: clamp(2.7rem, 4.8vw, 4.25rem);
+  font-size: clamp(2.5rem, 4.6vw, 4.125rem);
   max-width: none;
-}
-
-.hero h1 em,
-.page-hero h1 em,
-.display em {
-  font-style: italic;
 }
 
 .lede {
@@ -399,10 +369,10 @@ button {
 .chapter h2,
 .close h2 {
   margin: 0;
-  font-family: var(--serif);
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 1.03;
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
   font-size: clamp(2rem, 4vw, 3.15rem);
 }
 
@@ -421,10 +391,11 @@ button {
 
 .statement {
   max-width: 18ch;
-  font-family: var(--serif);
+  font-family: var(--sans);
+  font-weight: 500;
   font-size: clamp(2.1rem, 4.4vw, 3.4rem);
-  letter-spacing: -0.025em;
-  line-height: 1.03;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
 }
 
 .split {
@@ -474,11 +445,11 @@ button {
 
 .rule-row h3 {
   margin: 0;
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--sans);
+  font-weight: 500;
   font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
 }
 
 .rule-row p {
@@ -515,10 +486,11 @@ button {
 
 .tile h3 {
   margin: 18px 0 10px;
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--sans);
+  font-weight: 500;
   font-size: 1.7rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
 }
 
 .tile p {
@@ -536,10 +508,10 @@ button {
 
 .band h2 {
   margin: 0;
-  font-family: var(--serif);
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 1.03;
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
   font-size: clamp(2rem, 4vw, 3.15rem);
   max-width: 14ch;
 }
@@ -569,10 +541,11 @@ button {
 
 .band h3 {
   margin: 18px 0 10px;
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--sans);
+  font-weight: 500;
   font-size: 1.7rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
 }
 
 .band p {
@@ -642,9 +615,9 @@ button {
 
 .footer-tag {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: clamp(1.6rem, 3vw, 2.1rem);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
   line-height: 1.1;
 }
 
@@ -719,9 +692,9 @@ button {
 
 .price-line {
   margin: 32px 0 10px;
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: clamp(2rem, 4vw, 3rem);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
 }
 
 .faq-item {
@@ -739,7 +712,7 @@ button {
   gap: 16px;
   padding: 22px 0;
   text-align: left;
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: clamp(1.25rem, 2.1vw, 1.65rem);
   letter-spacing: -0.02em;
 }
@@ -825,7 +798,7 @@ button {
     align-items: center;
     min-height: 56px;
     border-bottom: 1px solid var(--line);
-    font-family: var(--serif);
+    font-family: var(--sans);
     font-size: 1.7rem;
     letter-spacing: -0.02em;
   }
