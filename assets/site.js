@@ -52,30 +52,55 @@ function initFaq() {
   });
 }
 
+function lerp(a, b, t) {
+  return a + (b - a) * t;
+}
+
 function initParallax() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const nodes = document.querySelectorAll("[data-parallax]");
+  const nodes = Array.from(document.querySelectorAll("[data-parallax]"));
   if (!nodes.length) return;
 
-  let ticking = false;
-  const update = () => {
-    const y = window.scrollY || 0;
-    nodes.forEach((node) => {
-      const shift = Math.max(-18, Math.min(18, y * 0.04));
-      node.style.transform = `translate3d(0, ${shift}px, 0)`;
-    });
-    ticking = false;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const items = nodes.map((node) => ({
+    node,
+    current: 0,
+    depth: Number(node.getAttribute("data-depth") || 24)
+  }));
+
+  const apply = (item, y) => {
+    item.node.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
   };
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(update);
-    },
-    { passive: true }
-  );
+  const rest = () => {
+    items.forEach((item) => {
+      item.current = 0;
+      apply(item, 0);
+    });
+  };
+
+  if (reduceMotion.matches) {
+    rest();
+    return;
+  }
+
+  const tick = () => {
+    if (reduceMotion.matches) {
+      rest();
+      return;
+    }
+    const vh = window.innerHeight || 1;
+    items.forEach((item) => {
+      const rect = item.node.getBoundingClientRect();
+      const center = rect.top + rect.height / 2;
+      const progress = (vh * 0.5 - center) / vh;
+      const target = Math.max(-item.depth, Math.min(item.depth, progress * item.depth));
+      item.current = lerp(item.current, target, 0.085);
+      apply(item, item.current);
+    });
+    window.requestAnimationFrame(tick);
+  };
+
+  window.requestAnimationFrame(tick);
 }
 
 initYear();
