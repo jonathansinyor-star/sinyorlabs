@@ -194,10 +194,10 @@ function mountFallback(canvas, mode) {
     state.inertia.y = damp(state.inertia.y, state.pointer.y, 4.2, dt);
     const sector = SECTORS[state.sector] || SECTORS.bespoke;
     const pal = sector.fallback;
-    const zoom = 1 + state.scroll * 0.18;
-    const narrow = width < 720;
-    const cx = width * (narrow ? 0.7 : 0.5) + state.inertia.x * 28;
-    const cy = height * (narrow ? 0.32 : 0.46) + state.inertia.y * 18;
+    const zoom = (width < 768 ? 0.72 : 1) + state.scroll * 0.18;
+    const narrow = width < 768;
+    const cx = width * (narrow ? 0.54 : 0.5) + state.inertia.x * 28;
+    const cy = height * (narrow ? 0.58 : 0.46) + state.inertia.y * 18;
     const twist = sector.twist;
 
     ctx.fillStyle = pal.bg;
@@ -496,6 +496,10 @@ async function mountThree(canvas) {
     }
   }
 
+  function isMobile() {
+    return (canvas.clientWidth || window.innerWidth) < 768;
+  }
+
   function resize() {
     const width = canvas.clientWidth || window.innerWidth;
     const height = canvas.clientHeight || window.innerHeight;
@@ -503,6 +507,10 @@ async function mountThree(canvas) {
     renderer.setSize(width, height, false);
     camera.aspect = width / Math.max(1, height);
     camera.updateProjectionMatrix();
+    const mobile = isMobile();
+    group.scale.setScalar(mobile ? 0.56 : 1);
+    group.position.set(mobile ? 0.12 : 0, mobile ? -0.42 : 0, 0);
+    glow.scale.setScalar(mobile ? 0.7 : 1);
   }
 
   let raf = 0;
@@ -539,9 +547,10 @@ async function mountThree(canvas) {
     rimPoint.color.lerp(targetColor.rimA, colorMix);
     glowMat.color.lerp(targetColor.glow, colorMix);
 
-    camera.position.z = 6.4 - state.scroll * 1.35;
-    camera.position.x = state.inertia.x * 0.18;
-    camera.position.y = 0.15 - state.inertia.y * 0.12;
+    const mobile = isMobile();
+    camera.position.z = (mobile ? 8.1 : 6.4) - state.scroll * (mobile ? 0.7 : 1.35);
+    camera.position.x = state.inertia.x * (mobile ? 0.1 : 0.18);
+    camera.position.y = (mobile ? -0.08 : 0.15) - state.inertia.y * (mobile ? 0.06 : 0.12);
     camera.lookAt(0, 0, 0);
 
     renderer.render(scene, camera);

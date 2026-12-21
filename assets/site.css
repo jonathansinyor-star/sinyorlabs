@@ -203,6 +203,10 @@ button {
   transition: color 0.35s var(--ease), background-color 0.35s var(--ease);
 }
 
+body.is-scrolled:not(.on-light):not(.menu-open) .topbar {
+  background: rgba(5, 5, 7, 0.94);
+}
+
 body.on-light:not(.menu-open) .topbar {
   color: var(--ink);
   background: rgba(245, 244, 240, 0.94);
@@ -428,14 +432,12 @@ body.on-light:not(.menu-open) .book-link {
   overflow: hidden;
 }
 
-.hero-stage,
-.page-stage {
+.hero-stage {
   position: absolute;
   inset: 0;
 }
 
-.hero-stage canvas,
-.page-stage canvas {
+.hero-stage canvas {
   width: 100%;
   height: 100%;
 }
@@ -449,6 +451,10 @@ body.on-light:not(.menu-open) .book-link {
     linear-gradient(to top, rgba(5, 5, 7, 0.78) 0%, transparent 42%),
     linear-gradient(to bottom, rgba(5, 5, 7, 0.5) 0%, transparent 22%),
     linear-gradient(to right, rgba(5, 5, 7, 0.5) 0%, transparent 46%);
+}
+
+.hero-scrim {
+  display: none;
 }
 
 .sector-rail {
@@ -899,18 +905,32 @@ body.on-light:not(.menu-open) .book-link {
 
 .page-hero {
   position: relative;
-  min-height: 72vh;
-  background: var(--pitch);
-  overflow: hidden;
+  min-height: 68vh;
+  background: #050507;
   display: flex;
   align-items: flex-end;
-  padding: 140px var(--pad) 64px;
+  padding: 148px var(--pad) 72px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .page-hero-copy {
   position: relative;
   z-index: 2;
-  max-width: min(620px, 54vw);
+  width: min(820px, 100%);
+  max-width: min(820px, 72vw);
+}
+
+.page-index {
+  margin: 0 0 28px;
+  padding-bottom: 16px;
+  max-width: 240px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.52);
 }
 
 .page-hero a {
@@ -919,13 +939,12 @@ body.on-light:not(.menu-open) .book-link {
 
 .page-hero h1 {
   margin: 0;
-  max-width: 14ch;
+  max-width: 16ch;
   font-family: var(--serif);
   font-weight: 400;
   font-size: clamp(3rem, 7.2vw, 6.4rem);
   line-height: 0.94;
   letter-spacing: -0.03em;
-  text-shadow: 0 2px 28px rgba(5, 5, 7, 0.78);
 }
 
 .page-hero h1 em {
@@ -933,11 +952,10 @@ body.on-light:not(.menu-open) .book-link {
 }
 
 .page-hero .lede {
-  margin: 22px 0 0;
-  max-width: 42ch;
+  margin: 24px 0 0;
+  max-width: 46ch;
   color: var(--muted);
   font-size: 17px;
-  text-shadow: 0 2px 18px rgba(5, 5, 7, 0.7);
 }
 
 .chapter {
@@ -1006,6 +1024,15 @@ body.on-light:not(.menu-open) .book-link {
   color: inherit;
   font-family: var(--serif);
   font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+}
+
+.faq-item button span:last-child {
+  justify-self: end;
+  transition: transform 0.32s var(--ease);
+}
+
+.faq-item.is-open button span:last-child {
+  transform: rotate(45deg);
 }
 
 .faq-item .answer {
@@ -1105,12 +1132,18 @@ body.on-light:not(.menu-open) .book-link {
     order: 4;
   }
 
+  .page-hero {
+    min-height: 58vh;
+    padding: 120px var(--pad) 48px;
+  }
+
   .page-hero-copy {
-    max-width: min(620px, 92vw);
+    max-width: 100%;
   }
 
   .page-hero h1 {
-    max-width: 14ch;
+    max-width: 12ch;
+    font-size: clamp(2.6rem, 12vw, 4.2rem);
   }
 
   .manifesto,
@@ -1137,6 +1170,8 @@ body.on-light:not(.menu-open) .book-link {
     border-left: 0;
     border-top: 1px solid var(--line-dark);
     min-height: 0;
+    padding-top: 48px;
+    padding-bottom: 48px;
   }
 
   .ldn-time {
@@ -1146,6 +1181,131 @@ body.on-light:not(.menu-open) .book-link {
   .footer-meta {
     justify-self: start;
     text-align: left;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 96px var(--pad) 22px;
+    gap: 18px;
+  }
+
+  .hero-scrim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background:
+      linear-gradient(to bottom, rgba(5, 5, 7, 0.88) 0%, rgba(5, 5, 7, 0.62) 26%, rgba(5, 5, 7, 0.18) 46%, transparent 58%),
+      linear-gradient(to top, rgba(5, 5, 7, 0.92) 0%, rgba(5, 5, 7, 0.7) 22%, rgba(5, 5, 7, 0.2) 40%, transparent 54%),
+      radial-gradient(ellipse at 50% 58%, transparent 18%, rgba(5, 5, 7, 0.28) 72%);
+  }
+
+  .hero-vignette {
+    opacity: 0.55;
+  }
+
+  .hero-statement,
+  .sector-rail,
+  .hero-type,
+  .hero-foot {
+    z-index: 4;
+  }
+
+  .hero-statement p {
+    font-size: 15px;
+    line-height: 1.5;
+    max-width: 32ch;
+  }
+
+  .micro-caption {
+    margin-top: 10px;
+    max-width: 30ch;
+    line-height: 1.45;
+  }
+
+  .sector-rail {
+    gap: 8px 8px;
+    padding: 4px 0 8px;
+  }
+
+  .sector-pill {
+    min-height: 36px;
+    padding: 0 13px;
+  }
+
+  .hero-type {
+    padding-top: 28px;
+  }
+
+  .hero-type .line-1 {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+
+  .hero-type .line-2 {
+    margin-left: 6vw;
+    font-size: clamp(3rem, 13.5vw, 4.4rem);
+  }
+
+  .hero-foot {
+    padding-top: 8px;
+  }
+
+  .page-hero {
+    min-height: 54vh;
+    padding: 112px var(--pad) 44px;
+  }
+
+  .page-index {
+    margin-bottom: 22px;
+  }
+
+  .page-hero .lede {
+    font-size: 16px;
+    max-width: 36ch;
+  }
+
+  .invert,
+  .work-index,
+  .chapter {
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+  }
+
+  .display-statement {
+    max-width: 14ch;
+    font-size: clamp(2.15rem, 10vw, 3.1rem);
+  }
+
+  .work-head {
+    padding: 22px 0;
+  }
+
+  .work-head h3 {
+    font-size: clamp(1.45rem, 7vw, 1.9rem);
+  }
+
+  .faq-item button {
+    padding: 20px 0;
+    font-size: clamp(1.25rem, 6vw, 1.55rem);
+  }
+
+  .close {
+    padding: 72px var(--pad) 40px;
+  }
+
+  .close h2 {
+    font-size: clamp(2.6rem, 13vw, 4.2rem);
+  }
+
+  .site-footer {
+    padding: 28px var(--pad) 40px;
+    gap: 20px;
+  }
+
+  .overlay {
+    padding: 108px var(--pad) 36px;
   }
 }
 

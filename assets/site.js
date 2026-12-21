@@ -1,4 +1,4 @@
-import { mountAmbientCanvas, mountHeroSculpture, setSculptureSector } from "./sculpture.js";
+import { mountHeroSculpture, setSculptureSector } from "./sculpture.js";
 
 const BOOKING = "https://calendar.app.google/sQ2DETwR15DVciLL6";
 
@@ -141,12 +141,6 @@ async function initHero() {
   });
 }
 
-function initAmbient() {
-  const canvas = document.querySelector("[data-ambient-canvas]");
-  if (!canvas) return;
-  mountAmbientCanvas(canvas);
-}
-
 function initScrollHint() {
   const hint = document.querySelector("[data-scroll]");
   if (!hint) return;
@@ -177,6 +171,7 @@ function initChromeTone() {
     const y = window.scrollY + 96;
     const onLight = ranges.some((range) => y >= range.top && y < range.bottom);
     document.body.classList.toggle("on-light", onLight);
+    document.body.classList.toggle("is-scrolled", window.scrollY > 24);
   };
 
   const onScroll = () => {
@@ -204,7 +199,6 @@ initMenu();
 initWorkIndex();
 initFaq();
 initHero();
-initAmbient();
 initScrollHint();
 initChromeTone();
 
