@@ -1,8 +1,8 @@
 const SECTORS = {
   bespoke: {
-    caption: "Obsidian body. Cobalt and silver rim. Systems specified around the live workflow.",
-    body: 0x0b0c12,
-    metal: 0xb7c4d8,
+    caption: "BESPOKE AI SYSTEMS · BUILT AROUND YOUR LIVE WORKFLOWS",
+    body: 0x080a10,
+    metal: 0xc5d0de,
     glass: 0x7ea0ff,
     rimA: 0x2f62ff,
     rimB: 0xe8eef8,
@@ -18,8 +18,8 @@ const SECTORS = {
     }
   },
   accounting: {
-    caption: "Obsidian body. Champagne gold rim. Trial balance, audit prep, client onboarding.",
-    body: 0x1a140c,
+    caption: "ACCOUNTING FIRMS · TRIAL BALANCE, AUDIT PREP & ONBOARDING",
+    body: 0x080a10,
     metal: 0xf3d7a0,
     glass: 0xffe2a0,
     rimA: 0xffc15a,
@@ -36,8 +36,8 @@ const SECTORS = {
     }
   },
   care: {
-    caption: "Deep slate body. Emerald and alabaster glass. Records, CQC alerts, shift handovers.",
-    body: 0x12161a,
+    caption: "UK CARE HOMES · CARE-RECORD ALERTS, CQC & HANDOVERS",
+    body: 0x080a10,
     metal: 0xd7e4dc,
     glass: 0xb7e0cc,
     rimA: 0x3dba8b,
@@ -54,9 +54,9 @@ const SECTORS = {
     }
   },
   operations: {
-    caption: "Charcoal body. Titanium and ember rim. Pipelines, inbox triage, internal assistants.",
-    body: 0x121214,
-    metal: 0xcfd3d8,
+    caption: "COMMERCIAL OPS · OUTBOUND PIPELINES & INBOX TRIAGE",
+    body: 0x080a10,
+    metal: 0xd5dbe2,
     glass: 0xffc4a0,
     rimA: 0xc5ccd4,
     rimB: 0xe08a4a,
@@ -318,17 +318,21 @@ async function mountThree(canvas) {
   key.position.set(2.4, 3.2, 4.2);
   scene.add(key);
 
-  const rimA = new THREE.PointLight(0x3d6bff, 58, 24, 2);
-  rimA.position.set(-3.2, 1.4, -1.6);
+  const rimA = new THREE.PointLight(0x2f62ff, 78, 26, 2);
+  rimA.position.set(-3.4, 1.6, -1.8);
   scene.add(rimA);
 
-  const rimB = new THREE.PointLight(0xd8dee8, 28, 20, 2);
-  rimB.position.set(3.4, -0.6, 1.2);
+  const rimB = new THREE.PointLight(0xe8eef8, 42, 22, 2);
+  rimB.position.set(3.6, -0.4, 1.4);
   scene.add(rimB);
 
-  const rimDir = new THREE.DirectionalLight(0x3d6bff, 2.1);
-  rimDir.position.set(-4.2, 1.8, -2.4);
+  const rimDir = new THREE.DirectionalLight(0x2f62ff, 2.8);
+  rimDir.position.set(-4.4, 2.0, -2.6);
   scene.add(rimDir);
+
+  const rimDirB = new THREE.DirectionalLight(0xe8eef8, 1.6);
+  rimDirB.position.set(4.2, -1.2, 2.2);
+  scene.add(rimDirB);
 
   const fill = new THREE.PointLight(0xffffff, 4, 14, 2);
   fill.position.set(0.2, -2.4, 3.2);
@@ -338,21 +342,23 @@ async function mountThree(canvas) {
   scene.add(group);
 
   const bodyMat = new THREE.MeshPhysicalMaterial({
-    color: 0x0b0c12,
+    color: 0x080a10,
     metalness: 0.92,
-    roughness: 0.22,
-    clearcoat: 1,
+    roughness: 0.14,
+    clearcoat: 1.0,
     clearcoatRoughness: 0.08,
-    envMapIntensity: 0.45,
-    flatShading: true
+    envMapIntensity: 0.7,
+    flatShading: false
   });
 
   const metalMat = new THREE.MeshPhysicalMaterial({
-    color: 0xc5cdd8,
-    metalness: 1,
-    roughness: 0.28,
-    clearcoat: 0.6,
-    envMapIntensity: 0.55
+    color: 0xc5d0de,
+    metalness: 0.92,
+    roughness: 0.14,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.08,
+    envMapIntensity: 0.75,
+    flatShading: false
   });
 
   const glassMat = new THREE.MeshPhysicalMaterial({
@@ -367,22 +373,22 @@ async function mountThree(canvas) {
     clearcoat: 1
   });
 
-  const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.12, 0.34, 240, 36, 2, 3), bodyMat);
+  const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.12, 0.34, 220, 48, 2, 3), bodyMat);
   group.add(knot);
 
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.72, 0.045, 24, 180), metalMat);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.72, 0.045, 48, 220), metalMat);
   ring.rotation.x = Math.PI / 2.4;
   group.add(ring);
 
-  const ringB = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.028, 16, 160), metalMat);
+  const ringB = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.028, 48, 220), metalMat);
   ringB.rotation.y = Math.PI / 3.1;
   ringB.rotation.x = 0.6;
   group.add(ringB);
 
-  const prism = new THREE.Mesh(new THREE.OctahedronGeometry(0.72, 0), glassMat);
+  const prism = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 4), glassMat);
   group.add(prism);
 
-  const shard = new THREE.Mesh(new THREE.IcosahedronGeometry(0.38, 0), metalMat);
+  const shard = new THREE.Mesh(new THREE.SphereGeometry(0.28, 48, 32), metalMat);
   shard.position.set(0.92, -0.42, 0.28);
   group.add(shard);
 
@@ -399,11 +405,11 @@ async function mountThree(canvas) {
   const targetRot = { x: 0.18, y: 0.42, z: 0.08 };
   const currentRot = { x: 0.18, y: 0.42, z: 0.08 };
   const targetColor = {
-    body: new THREE.Color(0x0b0c12),
-    metal: new THREE.Color(0xc5cdd8),
-    glass: new THREE.Color(0x9eb6ff),
-    rimA: new THREE.Color(0x3d6bff),
-    rimB: new THREE.Color(0xd8dee8),
+    body: new THREE.Color(0x080a10),
+    metal: new THREE.Color(0xc5d0de),
+    glass: new THREE.Color(0x7ea0ff),
+    rimA: new THREE.Color(0x2f62ff),
+    rimB: new THREE.Color(0xe8eef8),
     glow: new THREE.Color(0x2a4dff)
   };
 
@@ -430,6 +436,7 @@ async function mountThree(canvas) {
       rimA.color.copy(targetColor.rimA);
       rimB.color.copy(targetColor.rimB);
       rimDir.color.copy(targetColor.rimA);
+      rimDirB.color.copy(targetColor.rimB);
       glowMat.color.copy(targetColor.glow);
     }
   }
@@ -470,6 +477,7 @@ async function mountThree(canvas) {
     rimA.color.lerp(targetColor.rimA, 0.12);
     rimB.color.lerp(targetColor.rimB, 0.12);
     rimDir.color.lerp(targetColor.rimA, 0.12);
+    rimDirB.color.lerp(targetColor.rimB, 0.12);
     glowMat.color.lerp(targetColor.glow, 0.12);
 
     camera.position.z = 6.4 - state.scroll * 1.35;
