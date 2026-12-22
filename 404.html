@@ -10,9 +10,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=2">
+  <link rel="stylesheet" href="/assets/site.css?v=5">
 </head>
-<body>
+<body data-page="sub">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -54,6 +54,12 @@
         <h1>This route is not on the map.</h1>
         <p class="lede">Return to the <a href="/">home page</a>, or book a call and ask us directly.</p>
       </div>
+      <div class="ribbon ribbon-e ribbon-page" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 900px)" srcset="/assets/images/ribbon-m-e.webp">
+          <img src="/assets/images/ribbon-e.webp" alt="" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
     </section>
   </main>
 
@@ -64,12 +70,6 @@
           <h2>Start the early shift.</h2>
           <p>Thirty minutes on the live workflow. We will say if AI is the wrong tool.</p>
           <a class="btn btn-dark btn-pill" href="https://calendar.app.google/sQ2DETwR15DVciLL6" target="_blank" rel="noopener">Book a Call</a>
-        </div>
-        <div class="close-art" aria-hidden="true">
-          <picture>
-            <source srcset="/assets/images/hero-sculpture.webp" type="image/webp">
-            <img src="/assets/images/hero-sculpture.png" alt="" width="2880" height="1620">
-          </picture>
         </div>
       </div>
     </div>
@@ -96,6 +96,6 @@
     </div>
   </footer>
 
-  <script src="/assets/site.js"></script>
+  <script src="/assets/site.js?v=5"></script>
 </body>
 </html>

@@ -52,35 +52,58 @@ function initFaq() {
   });
 }
 
-function initParallax() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const nodes = document.querySelectorAll("[data-parallax]");
-  if (!nodes.length) return;
+/* Drift the ribbon a few pixels against the page so it reads as an object
+   behind the text. One value drives every slice, which keeps them joined. */
+function initRibbon() {
+  if (!document.querySelector(".ribbon")) return;
 
-  let ticking = false;
-  const update = () => {
-    const y = window.scrollY || 0;
-    nodes.forEach((node) => {
-      const shift = Math.max(-18, Math.min(18, y * 0.04));
-      node.style.transform = `translate3d(0, ${shift}px, 0)`;
-    });
-    ticking = false;
+  const RANGE = 40;
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let current = 0;
+  let frame = 0;
+
+  const target = () => {
+    const max = root.scrollHeight - window.innerHeight;
+    if (max <= 0) return 0;
+    const progress = Math.min(1, Math.max(0, window.scrollY / max));
+    return (0.5 - progress) * 2 * RANGE;
   };
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(update);
-    },
-    { passive: true }
-  );
+  const set = (value) => {
+    current = value;
+    root.style.setProperty("--drift", value.toFixed(2));
+  };
+
+  const step = () => {
+    const goal = target();
+    const next = current + (goal - current) * 0.12;
+    if (Math.abs(goal - next) < 0.1) {
+      set(goal);
+      frame = 0;
+      return;
+    }
+    set(next);
+    frame = window.requestAnimationFrame(step);
+  };
+
+  const wake = () => {
+    if (reduceMotion.matches) {
+      set(0);
+      return;
+    }
+    if (!frame) frame = window.requestAnimationFrame(step);
+  };
+
+  if (!reduceMotion.matches) set(target());
+  window.addEventListener("scroll", wake, { passive: true });
+  window.addEventListener("resize", wake);
+  reduceMotion.addEventListener("change", wake);
 }
 
 initYear();
 initMenu();
 initFaq();
-initParallax();
+initRibbon();
 
 window.EarlyShift = { booking: BOOKING };
