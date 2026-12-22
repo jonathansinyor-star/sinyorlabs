@@ -49,3 +49,4 @@ h1,h2,.amt,.bigft,.rc h2,.nav .logo,.pl a{font-kerning:normal;font-feature-setti
 @media(max-width:480px){.nav{padding-block:10px}}
 .amt,.pl a span:last-child{font-variant-numeric:normal}
 @media(max-width:820px){.pl a{flex-wrap:nowrap;gap:9px;font-size:clamp(19px,5.3vw,34px)}.pl a::before{min-width:12px;border-bottom-width:3px}.pl a span{white-space:nowrap}}
+.btn{border-radius:14px}
