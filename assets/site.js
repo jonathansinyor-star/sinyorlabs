@@ -52,60 +52,58 @@ function initFaq() {
   });
 }
 
-function lerp(a, b, t) {
-  return a + (b - a) * t;
-}
+/* Drift the ribbon a few pixels against the page so it reads as an object
+   behind the text. One value drives every slice, which keeps them joined. */
+function initRibbon() {
+  if (!document.querySelector(".ribbon")) return;
 
-function initParallax() {
-  const nodes = Array.from(document.querySelectorAll("[data-parallax]"));
-  if (!nodes.length) return;
-
+  const RANGE = 40;
+  const root = document.documentElement;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const items = nodes.map((node) => ({
-    node,
-    current: 0,
-    depth: Number(node.getAttribute("data-depth") || 24)
-  }));
+  let current = 0;
+  let frame = 0;
 
-  const apply = (item, y) => {
-    item.node.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+  const target = () => {
+    const max = root.scrollHeight - window.innerHeight;
+    if (max <= 0) return 0;
+    const progress = Math.min(1, Math.max(0, window.scrollY / max));
+    return (0.5 - progress) * 2 * RANGE;
   };
 
-  const rest = () => {
-    items.forEach((item) => {
-      item.current = 0;
-      apply(item, 0);
-    });
+  const set = (value) => {
+    current = value;
+    root.style.setProperty("--drift", value.toFixed(2));
   };
 
-  if (reduceMotion.matches) {
-    rest();
-    return;
-  }
-
-  const tick = () => {
-    if (reduceMotion.matches) {
-      rest();
+  const step = () => {
+    const goal = target();
+    const next = current + (goal - current) * 0.12;
+    if (Math.abs(goal - next) < 0.1) {
+      set(goal);
+      frame = 0;
       return;
     }
-    const vh = window.innerHeight || 1;
-    items.forEach((item) => {
-      const rect = item.node.getBoundingClientRect();
-      const center = rect.top + rect.height / 2;
-      const progress = (vh * 0.5 - center) / vh;
-      const target = Math.max(-item.depth, Math.min(item.depth, progress * item.depth));
-      item.current = lerp(item.current, target, 0.085);
-      apply(item, item.current);
-    });
-    window.requestAnimationFrame(tick);
+    set(next);
+    frame = window.requestAnimationFrame(step);
   };
 
-  window.requestAnimationFrame(tick);
+  const wake = () => {
+    if (reduceMotion.matches) {
+      set(0);
+      return;
+    }
+    if (!frame) frame = window.requestAnimationFrame(step);
+  };
+
+  if (!reduceMotion.matches) set(target());
+  window.addEventListener("scroll", wake, { passive: true });
+  window.addEventListener("resize", wake);
+  reduceMotion.addEventListener("change", wake);
 }
 
 initYear();
 initMenu();
 initFaq();
-initParallax();
+initRibbon();
 
 window.EarlyShift = { booking: BOOKING };
